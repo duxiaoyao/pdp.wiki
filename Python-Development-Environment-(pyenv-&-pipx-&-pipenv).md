@@ -92,10 +92,16 @@ pipenv lock
 
 pipenv shell
 pipenv run
+# upgrade all packages and lock
+pipenv update
 pipenv install requests
 pipenv uninstall requests
 
 pipenv --help
+pipenv --venv
+# remove the virtualenv before deleting the project from the disk 
+# warning: otherwise need manually create the virtualenv under ~/.local/share/virtualenvs/
+pipenv --rm
 
 # integrate pipenv with pyenv so if you want to install an environment with a version of Python that isn't on your system, pyenv will automatically install it and use it for that environment. 
 pipenv --python 3.7.3
@@ -110,5 +116,4 @@ cd <project-root>
 pipenv --python 3.7.3
 pipenv install
 pipenv update
-pipenv lock
 ```
