@@ -1,3 +1,3 @@
 Modern Python Development Practices
 
-[python development environment](wiki/pyenv-&-pipx-&-pipenv-for-Python-Development-Environment)
+[python development environment](wiki/Python-Development-Environment-(pyenv-&-pipx-&-pipenv))
