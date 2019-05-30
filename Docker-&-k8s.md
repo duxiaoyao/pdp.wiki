@@ -1,4 +1,8 @@
-**安装Docker**  
+## docker
+基本概念：宿主host、仓库repository、镜像image、容器container、Dockerfile、容器编排  
+用Docker的时候，一般是一个容器只包含一个程序项目，关于这个程序的监控、健康等内容，在容器外通过k8s等集群管理去做，所以容器本身只需要保证自己的程序能够运行起来就行了。
+
+### 安装Docker
 Follow the section _Install using the repository_ from [Get Docker CE for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/)  
 Follow [Post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/)  
 ```
@@ -11,12 +15,13 @@ sudo systemctl enable|status|start|stop docker
 配置[阿里云容器镜像加速器](https://cr.console.aliyun.com/cn-hangzhou/instances/mirrors)  
 使用阿里云容器镜像仓库  
 
-**Docker常用命令**  
+### Docker常用命令
 ```
 docker version
 docker info
 docker-compose version
 
+docker search python:3.7
 docker image pull ubuntu:bionic
 docker image ls
 docker image rm [imageName]
@@ -41,3 +46,10 @@ docker image tag [imageName:imageTag] [username]/[repository]:[tag]
 docker image push [username]/[repository]:[tag]
 docker commit [container_id] [repository]:[tag]
 ```
+
+### docker-compose  
+把所有的容器编排方式写在一个文件里，然后通过docker-compose up命令，就可以把一套的容器按照你的编排全部启动起来。  
+适合个人使用，企业级使用k8s  
+
+
+## k8s
