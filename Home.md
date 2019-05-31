@@ -1,4 +1,5 @@
 Modern Python Development Practices
 
 [python development environment (pyenv+pipx+pipenv)](wiki/Python-Development-Environment-(pyenv-&-pipx-&-pipenv))  
-[Docker & k8s](wiki/Docker-&-k8s)
+[Docker & k8s](wiki/Docker-&-k8s)  
+[[前端框架选择]]
