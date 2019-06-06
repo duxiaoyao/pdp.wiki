@@ -1,8 +1,4 @@
-
-OS: latest ubuntu LTS
-Python: Python3 with good stuff such as asyncio, type hints, dataclass  
-IDE: Pycharm Community Edition or Visual Studio Code  
-
+## pyenv & pipx && pipenv
 pyenv: manage python versions  
 pipx: execute binaries from Python packages in isolated environments  
 pipenv: manage virtual environments and package dependencies    
@@ -12,7 +8,6 @@ pipenv: manage virtual environments and package dependencies
 cd ~
 sudo apt update
 sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
-_sudo apt install python3-venv python3-pip_
 curl https://pyenv.run | bash
 # add pip environment variables in .bashrc
 > # set pip environment variables
@@ -117,3 +112,45 @@ pipenv --python 3.7.3
 pipenv install
 pipenv update
 ```
+
+## project setup  
+**dev env.**  
+```
+# initial setup
+cd ~/projects
+mkdir emrobot
+cd emrobot
+git init
+#add .gitignore
+pipenv install [packages]
+git add .
+git commit -m '<msg>'
+# create project emrobot on github
+git remote add origin git@github.com:duxiaoyao/emrobot.git
+git push -u origin master
+# local development
+pipenv install
+pipenv update
+pipenv lock
+git status
+# commit and push if having changes
+```
+
+**production**  
+```
+# initial setup
+cd ~
+mkdir projects
+cd projects
+git clone git@github.com:duxiaoyao/emrobot.git
+# Deploy updates
+cd ~/projects/emrobot
+git pull
+pipenv install --deploy
+```
+
+## other notes
+OS: latest ubuntu LTS
+Python: Python3 with good stuff such as asyncio, type hints, dataclass  
+IDE: Pycharm Community Edition or Visual Studio Code  
+.gitignore: https://github.com/github/gitignore/blob/master/Python.gitignore, then add: .idea   
