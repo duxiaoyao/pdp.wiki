@@ -1,6 +1,6 @@
 Modern Python Development Practices
 
-[[python development environment and tools]]  
+[[Python Development Environment and Tools]]  
 [[Docker and k8s]]  
 [[前端技术]]  
 [[后端技术]]  
