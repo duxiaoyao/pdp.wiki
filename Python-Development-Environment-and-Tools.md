@@ -111,6 +111,9 @@ cd <project-root>
 pipenv --python 3.7.3
 pipenv install
 pipenv update
+
+# pipenv in docker: https://tech.zarmory.com/2018/09/docker-multi-stage-builds-for-python-app.html#pipenv
+pipenv install --system --deploy
 ```
 
 ## project setup  
