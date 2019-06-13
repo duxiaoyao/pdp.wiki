@@ -149,6 +149,15 @@ git pull
 pipenv install --deploy
 ```
 
+## pytest  
+[pytest in pycharm](https://www.jetbrains.com/help/pycharm/pytest.html)  
+```
+cd tests
+pipenv run pytest
+pipenv run pytest -s
+pipenv run pytest --show-capture=all --log-level=info
+```
+
 ## other notes
 OS: latest ubuntu LTS
 Python: Python3 with good stuff such as asyncio, type hints, dataclass  
