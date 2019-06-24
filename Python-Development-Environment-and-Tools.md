@@ -152,6 +152,53 @@ git pull
 pipenv install --deploy
 ```
 
+## 科学计算  
+不用anaconda：带太多用不到的科学计算包，特别大  
+使用miniconda：只有Python和conda，没有预带的包，在用到时使用conda安装  
+linux下使用pyenv管理miniconda版本，windows下去官网下载安装  
+使用conda管理环境、包和依赖  
+
+## 设置镜像源
+**pip**  
+在~/.bashrc中设置：export PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple  
+或配置文件（linux为$HOME/.config/pip/pip.conf，windows为C:\Users\dejavu\AppData\Roaming\pip\pip.ini）  
+```
+[global]
+trusted-host = mirrors.aliyun.com
+index-url = https://mirrors.aliyun.com/pypi/simple
+```
+或运行命令  
+```
+pip config set global.index-url https://mirrors.aliyun.com/pypi/simple  
+pip config set user.index-url https://mirrors.aliyun.com/pypi/simple  
+```
+**pipenv**  
+在~/.bashrc中设置：export PIPENV_PYPI_MIRROR=https://mirrors.aliyun.com/pypi/simple  
+
+**conda**  
+在.condarc中（windows为`C:\Users\你的用户名\.condarc`，Linux为`/home/你的用户名/.condarc`）设置  
+```
+channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/
+  - defaults
+ssl_verify: true
+show_channel_urls: true
+```
+或运行命令：  
+```
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/
+conda config --set ssl_verify yes
+conda config --set show_channel_urls yes
+```
+更多conda第三方源镜像参见：[conda镜像使用帮助](https://mirror.tuna.tsinghua.edu.cn/help/anaconda/)  
+
+**ubuntu**  
+在/etc/apt/sources.list中使用：https://mirrors.aliyun.com/ubuntu/  
+
 ## pytest  
 [pytest in pycharm](https://www.jetbrains.com/help/pycharm/pytest.html)  
 ```
