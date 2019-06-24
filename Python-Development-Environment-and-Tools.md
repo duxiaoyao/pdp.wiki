@@ -155,7 +155,7 @@ pipenv install --deploy
 ## 科学计算  
 不用anaconda：带太多用不到的科学计算包，特别大  
 使用miniconda：只有Python和conda，没有预带的包，在用到时使用conda安装  
-linux下使用pyenv管理miniconda版本，windows下去官网下载安装  
+不使用pyenv管理miniconda版本，可能有兼容问题，无法使用最新的miniconda，主流是直接使用conda  
 使用conda管理环境、包和依赖  
 
 ## 设置镜像源
