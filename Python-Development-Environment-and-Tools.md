@@ -171,7 +171,7 @@ conda install python=3.7.3
 conda info --envs
 conda env list
 conda create -h
-conda create --name env1 python=3.7 numpy scipy pandas scikit-learn matplotlib
+conda create --name env1 python=3.7 numpy scipy pandas scikit-learn matplotlib ta_lib
 conda create --name env2 --clone env1
 conda env remove -n env2
 conda list -n env1
