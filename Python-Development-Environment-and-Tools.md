@@ -165,7 +165,7 @@ conda info
 conda list
 conda config --describe auto_activate_base
 conda update conda
-conda update
+conda update --all
 conda search --full-name python
 conda install python=3.7.3
 conda info --envs
@@ -176,10 +176,10 @@ conda create --name env2 --clone env1
 conda env remove -n env2
 conda list -n env1
 conda list -n env1 numpy
-conda update -n env1
+conda update --all -n env1
 conda run -n env1 which python
 conda activate env1
-conda update
+conda update --all
 conda update python=3.7.3
 conda search/install/update/upgrade/remove/uninstall pandas
 conda deactivate 
