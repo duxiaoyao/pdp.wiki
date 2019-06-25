@@ -157,6 +157,34 @@ pipenv install --deploy
 使用miniconda：只有Python和conda，没有预带的包，在用到时使用conda安装  
 不使用pyenv管理miniconda版本，可能有兼容问题，无法使用最新的miniconda，主流是直接使用conda  
 使用conda管理环境、包和依赖  
+参考设置镜像源设置.condarc  
+不建议使用pycharm anaconda定制版，推荐使用pycharm CE普通版  
+[conda cheat sheet](https://conda.io/projects/conda/en/latest/user-guide/cheatsheet.html)  
+```
+conda info
+conda list
+conda config --describe auto_activate_base
+conda update conda
+conda update
+conda search --full-name python
+conda install python=3.7.3
+conda info --envs
+conda env list
+conda create -h
+conda create --name env1 python=3.7 numpy scipy pandas scikit-learn matplotlib
+conda create --name env2 --clone env1
+conda env remove -n env2
+conda list -n env1
+conda list -n env1 numpy
+conda update -n env1
+conda run -n env1 which python
+conda activate env1
+conda update
+conda update python=3.7.3
+conda search/install/update/upgrade/remove/uninstall pandas
+conda deactivate 
+conda env remove -n env1
+```
 
 ## 设置镜像源
 **pip**  
@@ -178,18 +206,19 @@ pip config set user.index-url https://mirrors.aliyun.com/pypi/simple
 **conda**  
 在.condarc中（windows为`C:\Users\你的用户名\.condarc`，Linux为`/home/你的用户名/.condarc`）设置  
 ```
+auto_activate_base: false
 channels:
-  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
   - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
   - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/
-  - defaults
 ssl_verify: true
 show_channel_urls: true
 ```
 或运行命令：  
 ```
-conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+conda config --set auto_activate_base yes
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/
 conda config --set ssl_verify yes
 conda config --set show_channel_urls yes
