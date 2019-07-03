@@ -1,4 +1,5 @@
-# 如何给一个项目提交代码？（以pydantic为例）  
+**以pydantic为例**  
+
 在github上fork这个项目：fork[samuelcolvin/pydantic](https://github.com/samuelcolvin/pydantic)到[duxiaoyao/pydantic](https://github.com/duxiaoyao/pydantic)  
 
 Clone your fork and cd into the repo directory  
