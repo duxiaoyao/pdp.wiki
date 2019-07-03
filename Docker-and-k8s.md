@@ -53,3 +53,5 @@ docker commit [container_id] [repository]:[tag]
 
 
 ## k8s
+## 推荐
+基于ubuntu LTS image，安装python最新版，做自己的镜像   
