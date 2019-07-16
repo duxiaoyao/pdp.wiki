@@ -15,7 +15,7 @@
 * Keep your time zone database up to date.  
 * Always test your code against situations such as DST changes.  
 
-## Libs  
+## Libraries  
 **datetime** - standard lib: datetime.isoformat, datetime.fromisoformat, timezone.utc; no need for any external libraries if only plain UTC is used  
 **dateutil** (recommended over pytz): Multiple utilities to work with time   
 **astropy**: Useful for astronomical times and working with leap seconds
