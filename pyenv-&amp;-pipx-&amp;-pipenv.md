@@ -115,6 +115,39 @@ pipenv update
 pipenv install --system --deploy
 ```
 
+## Upgrade python  
+```
+cd
+
+pyenv --version
+pyenv update
+pyenv --version
+pyenv versions
+pyenv install 3.7.4
+pyenv global 3.7.4
+
+pip install --upgrade pip
+
+pipx --version
+# upgrade python version for pipx and managed packages (for example from 3.7.2 to 3.7.3)
+# change python version to run the script
+vi ~/.local/bin/pipx
+# upgrade pipx
+pip install --user pipx --upgrade
+# reinstall all packages using a different version of Python
+pipx reinstall-all python
+pipx --version
+
+pipenv --version
+pipx upgrade pipenv
+pipenv --version
+# upgrade python version for a project (for example from 3.7.3 to 3.7.4)
+cd <project-root>
+pipenv --python 3.7.4
+pipenv install -d
+pipenv update -d
+```
+
 ## project setup  
 **dev env.**  
 ```
