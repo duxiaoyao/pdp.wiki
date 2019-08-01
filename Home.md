@@ -9,7 +9,7 @@ git commit message : Added, Changed, Fixed, Removed, Deprecated, Security
 
 [[pyenv & pipx & pipenv]]  
 
-[[科学计算]]
+[[科学计算环境]]
 
 [[设置镜像源]]
 
