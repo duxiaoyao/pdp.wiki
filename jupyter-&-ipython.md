@@ -16,6 +16,9 @@ Markdown 的使用方法可以参考其发明者 John Gruber 的官方教程：h
 ### 快捷键
 可以通过菜单中的 Help->Keyboard Shortcuts 查看，也可以直接用快捷键 Ctrl+Shift+P 查看。  
 编辑模式和命令模式可以通过 Esc 和 Enter 进行转换，一般是按 Esc 进入命令模式，Enter 进入编辑模式。  
+Ctrl + Enter: run the cell, Shift + Enter: run the cell and insert a new cell below  
+Ctrl + Shift + -, in edit mode, will split the active cell at the cursor.  
+You can also click and Shift + Click in the margin to the left of your cells to select them.  
 
 在命令模式下：
 * 在 cell 之间上下浏览采用上下箭头，或者 Up 和 Down 键
