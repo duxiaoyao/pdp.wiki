@@ -1,0 +1,76 @@
+Get the unique values of ‘B’ column  
+`df.B.unique()`  
+
+Get number of unique values in column 'C'  
+`df.C.nunique(dropna = True)`
+
+Get frequency count of column A  
+```
+count = df['A'].value_counts()  
+count = df.groupby(['A']).count()  
+count = df.groupby(['A', 'B']).size() 
+```
+
+Get five largest/smallest values in column age  
+```
+df.nlargest(5, ['Age'])
+df.nsmallest(5, ['Age'])
+```
+
+Get duplicate rows  
+```
+duplicate_except_first = df[df.duplicated()]
+duplicate_except_last = df[df.duplicated(keep='last'))]
+duplicate_with_all = df[df.duplicated(keep='false'))]
+```
+
+Drop duplicate rows  
+```
+df.drop_duplicates()
+df.drop_duplicates(keep='last')
+df.drop_duplicates(keep='false')
+```
+
+Get all the details of student with maximum/minimum score as shown below  
+```
+df.loc[df['Score'].idxmax()]
+df.loc[df['Score'].idxmin()]
+```
+
+Output a dataframe without NaN values for a particular column  
+`df[df['id'].notnull()]`
+
+Output a dataframe with values for a particular column cannot be transformed to number  
+`df[pd.to_numeric(df.profit, errors='coerce').isnull()]`
+
+Output a dataframe with values for a particular column can be transformed to number  
+`df[pd.to_numeric(df.profit, errors='coerce').notnull()]`
+
+Change dtypes  
+When a dataset gets larger, we need to [convert the dtypes](https://pbpython.com/pandas_dtypes.html) in order to save memory  
+```
+df[col_int] = df[col_int].astype('int32')
+df[col_float] = df[col_float].astype('float32')
+```
+
+check the number of missing data for each column  
+`df.isnull().sum().sort_values(ascending=False)`
+
+Remove white space in columns  
+```
+df[col] = df[col].str.lstrip()
+df[col] = df[col].str.strip()
+```
+
+Convert from string to datetime format  
+`df.insert(loc=2, column='timestamp', value=pd.to_datetime(df.transdate, format='%Y-%m-%d %H:%M:%S.%f')) `
+
+Concat 2 columns with strings if the last 3 letters of the first column are 'pil'  
+```
+mask = df['col_1'].str.endswith('pil', na=False)
+col_new = df[mask]['col_1'] + df[mask]['col_2']
+col_new.replace('pil', ' ', regex=True, inplace=True) # replace the 'pil' with emtpy space
+```
+
+converting numerical values in a column to discrete intervals based on the range specified   
+Use `pd.cut` or `pd.qcut` if you want to convert a continuous variable to a categorical variable  
