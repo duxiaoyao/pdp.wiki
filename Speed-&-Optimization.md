@@ -1,4 +1,6 @@
 Python code is VERY SLOW and VERY POOR MULTI-CORE CONCURRENCY   
+* dynamically-typed
+* GIL (Global Interpreter Lock) per process
 
 Python+uvloop:   
 * faster than Golang on a single core but does not scale on two cores (单核networking很强，不输Go，但多核不行)  
@@ -11,11 +13,11 @@ Cython + wrapper of C libraries
 
 Use Rust, Go, or C/C++: low latency, high concurrency, multi-core execution within single user-space shared memory
 
-但Web和微服务（IO、无状态起多进程）来说不是问题
+Back to the Metal:  
+* Rust to replace C/C++
+* Go to replace Java
 
-Back to the Metal:
-Rust to replace C/C++
-Go to replace Java
+对Web和微服务（IO、无状态起多进程）来说，通过利用asyncio，Python代码运行性能的问题不是问题。
 
-References: 
-1 [Multi-core Python HTTP faster than Go](https://www.nexedi.com/NXD-Presentation.Multicore.PyconFR.2018)
+References:   
+1. [Multi-core Python HTTP faster than Go](https://www.nexedi.com/NXD-Presentation.Multicore.PyconFR.2018)
