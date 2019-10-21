@@ -17,7 +17,7 @@ Back to the Metal:
 * Rust to replace C/C++
 * Go to replace Java
 
-对Web和微服务（IO、无状态起多进程）来说，通过利用asyncio，Python代码运行性能的问题不是问题。
+对Web和微服务（IO密集、无状态）来说，通过利用asyncio和起多进程，Python代码运行性能的问题不是问题。
 
 References:   
 1. [Multi-core Python HTTP faster than Go](https://www.nexedi.com/NXD-Presentation.Multicore.PyconFR.2018)
