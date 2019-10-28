@@ -5,7 +5,7 @@ line_profiler, RISE (Slideshow)
 
 ## ipython
 terminal ipython, ipython kernel  
-常用魔法命令(% or %%)：%autoreload, %time, %timeit, %debug, %prun, %lprun, %memit, %mprun, %store, %who  
+常用魔法命令(% or %%)：%autoreload, %time, %timeit, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %who  
 
 Multiple outputs for a cell:  
 ```
