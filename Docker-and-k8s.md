@@ -53,5 +53,9 @@ docker commit [container_id] [repository]:[tag]
 
 
 ## k8s
+### 本地环境搭建
+microk8s：在纯linux环境时推荐  
+minikube：在含Windows或者macOS时推荐  
+
 ## 推荐
 基于ubuntu LTS image，安装python最新版，做自己的镜像   
