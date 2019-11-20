@@ -4,6 +4,8 @@
 
 ### [Nuitka](https://github.com/Nuitka/Nuitka)
 
+### [PyPy](https://github.com/mozillazg/pypy)
+
 ## Freezers
 
 ### [PyInstaller](https://github.com/pyinstaller/pyinstaller)
