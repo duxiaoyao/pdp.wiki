@@ -10,7 +10,18 @@ df_train= df_train.drop(df_train.loc[df_train['Electrical'].isnull()].index)
 df_train.isnull().sum().max() #justchecking that there's no missing data missing..
 ```
 
-Get the unique values of ‘B’ column  
+Set up formatting so larger numbers aren't displayed in scientific notation  
+```
+pd.set_option('display.float_format', lambda x: '%.3f' % x)
+```
+
+split pandas dataframe into two random subsets  
+```
+from sklearn.model_selection import train_test_split
+train, test = train_test_split(df, test_size=0.2)
+```
+
+Get the unique values of ‘B’ column    
 `df.B.unique()`  
 
 Get number of unique values in column 'C'  
