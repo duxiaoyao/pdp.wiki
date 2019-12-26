@@ -145,7 +145,6 @@ pipenv --version
 cd <project-root>
 pipenv --python 3.7.4
 pipenv update -d
-pipenv install -d
 ```
 
 ## project setup  
