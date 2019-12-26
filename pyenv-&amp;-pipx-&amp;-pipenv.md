@@ -144,8 +144,8 @@ pipenv --version
 # upgrade python version for a project (for example from 3.7.3 to 3.7.4)
 cd <project-root>
 pipenv --python 3.7.4
-pipenv install -d
 pipenv update -d
+pipenv install -d
 ```
 
 ## project setup  
