@@ -65,7 +65,7 @@ pipx upgrade-all
 # change python version to run the script
 vi ~/.local/bin/pipx
 # reinstall all packages using a different version of Python
-pipx reinstall-all python
+pipx reinstall-all
 ```
 
 **pipenv Usage**
@@ -135,7 +135,7 @@ vi ~/.local/bin/pipx
 # upgrade pipx
 pip install --user pipx --upgrade
 # reinstall all packages using a different version of Python
-pipx reinstall-all python
+pipx reinstall-all
 pipx --version
 
 pipenv --version
