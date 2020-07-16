@@ -6,9 +6,9 @@ line_profiler, RISE (Slideshow)
 
 ## ipython
 terminal ipython, ipython kernel  
-常用魔法命令(% or %%)：%autoreload, %time, %timeit, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %who  
+常用魔法命令(% or %%)：%autoreload, %time, %timeit, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %xdel, %reset, %cls, %who, %whos, %run, %hist  
 
-%quickref后ctrl-enter：shows a quick reference card of features and shortcuts；%lsmagic lists all available line and cell magics；%sx? question mark shows help；  
+%quickref后ctrl-enter：shows a quick reference card of features and shortcuts；%lsmagic lists all available line and cell magics；%debug? question mark shows help；  
 
 Multiple outputs for a cell:  
 ```
@@ -16,18 +16,32 @@ from IPython.core.interactiveshell import InteractiveShell
 InteractiveShell.ast_node_interactivity = 'all'
 ```
 
+%debug
+```
+Try introducing a bug in the code (e.g., use an incorrect variable name: points.append((x, y2, True)))
+run the cell
+after the exception occurs, run the %debug magic in a new cell to enter an interactive debugger
+type h for a help menu, and help <keyword> for help on keyword
+type p x to print the value of x
+exit the debugger by typing q
+```
+
 ## ipywidgets
 conda install ipywidgets  
 conda install nodejs  
 install extension @jupyter-widgets/jupyterlab-manager in jupyterlab  
+```
+from ipywidgets import interact
+@interact(x=1.0)
+def g(x):
+    return x**2
+```
 
 ## jupyterlab
 start: nohup jupyter lab &> ~/tmp/nohup.out &
 notebook: kernel, cell  
 
 ctrl-b: 左边栏收起或展开；ctrl-shift-d：single document mode；鼠标右键：上下文提示；method?或?method后ctrl-enter：显示帮助文档；method??或??method后ctrl-enter：显示帮助文档和源码；?np.*sum*?或?np.*sum*后ctrl-enter：显示匹配的名字；tab：补全；ctrl/shift/alt-enter：运行cell/select below/insert below；ESC或ctrl-m：command mode  Enter：edit mode；Y/M/R：code/markdown/raw cell type；a/b：insert a cell above/below；c/x/v/shift-v/dd：copy/cut/paste-below/paste-up/delete；down/j/k/up：move cursor down/down/up/up cell；z/shift-z：undo/redo command；ctrl-z/ctrl-shift-z：undo/redo editing；ctrl-Shift--/shift-m：split-cell/merge-cells；  
-
-
 
 
 ### cell
