@@ -29,7 +29,7 @@ exit the debugger by typing q
 ## ipywidgets
 conda install ipywidgets  
 conda install nodejs  
-install extension @jupyter-widgets/jupyterlab-manager in jupyterlab  
+jupyter labextension install @jupyter-widgets/jupyterlab-manager  
 ```
 from ipywidgets import interact
 @interact(x=1.0)
