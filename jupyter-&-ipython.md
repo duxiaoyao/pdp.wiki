@@ -27,9 +27,12 @@ exit the debugger by typing q
 ```
 
 ## ipywidgets
+conda install ipympl  
 conda install ipywidgets  
 conda install nodejs  
 jupyter labextension install @jupyter-widgets/jupyterlab-manager  
+jupyter labextension install jupyter-matplotlib  
+enable extension manager in jupyterlab  
 ```
 from ipywidgets import interact
 @interact(x=1.0)
