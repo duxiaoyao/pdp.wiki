@@ -27,9 +27,8 @@ exit the debugger by typing q
 ```
 
 ## ipywidgets
-conda install ipympl  
-conda install ipywidgets  
-conda install nodejs  
+conda install ipympl ipywidgets nodejs  
+jupyter lab clean  
 jupyter labextension install @jupyter-widgets/jupyterlab-manager  
 jupyter labextension install jupyter-matplotlib  
 enable extension manager in jupyterlab  
