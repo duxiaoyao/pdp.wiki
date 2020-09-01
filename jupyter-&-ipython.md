@@ -4,6 +4,13 @@ Jupyter notebook 是一个很强大的交互式和展示数据科学项目的工
 ## useful 3rd-party extensions
 line_profiler, RISE (Slideshow)   
 
+## ipython console in Pycharm
+For example, instruct Pycharm to automatically reload modules upon changing by adding the following lines to settings->Build,Excecution,Deployment->Console->Python Console in the Starting Script:
+```
+%load_ext autoreload
+%autoreload 2
+```
+
 ## ipython
 terminal ipython, ipython kernel  
 常用魔法命令(% or %%)：%autoreload, %time, %timeit, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %xdel, %reset, %cls, %who, %whos, %run, %hist  
