@@ -8,10 +8,6 @@ cd ~
 sudo apt update
 sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 curl https://pyenv.run | bash
-# add pip environment variables in .bashrc
-> # set pip environment variables
-> export PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
-source .bashrc
 
 # pyenv install 3.7.3
 # fix the slow speed issue: download python to .pyenv/cache then install
@@ -20,7 +16,10 @@ cd .pyenv/cache
 wget -c https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 pyenv global 3.7.3
 
+pip config set global.index-url https://mirrors.aliyun.com/pypi/simple  
+pip config set install.trusted-host mirrors.aliyun.com  
 pip install --upgrade pip
+
 pip install --user pipx
 # add pipx path to $PATH in .bashrc
 .local/bin/pipx ensurepath  
