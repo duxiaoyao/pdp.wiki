@@ -13,7 +13,11 @@ curl https://pyenv.run | bash
 > export PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
 source .bashrc
 
-pyenv install 3.7.3
+# pyenv install 3.7.3
+# fix the slow speed issue: download python to .pyenv/cache then install
+mkdir .pyenv/cache
+cd .pyenv/cache
+wget -c https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 pyenv global 3.7.3
 
 pip install --upgrade pip
