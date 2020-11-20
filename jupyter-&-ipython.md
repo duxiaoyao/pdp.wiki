@@ -37,7 +37,7 @@ exit the debugger by typing q
 conda install ipympl ipywidgets nodejs  
 jupyter lab clean  
 jupyter labextension install @jupyter-widgets/jupyterlab-manager  
-jupyter labextension install jupyter-matplotlib  
+jupyter labextension install jupyter-matplotlib jupyterlab-plotly plotlywidget  
 enable extension manager in jupyterlab  
 ```
 from ipywidgets import interact
