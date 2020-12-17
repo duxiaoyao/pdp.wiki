@@ -64,5 +64,11 @@ Sync a fork of a repository to keep it up-to-date with the upstream repository
 git fetch upstream
 
 git checkout master
+# if not local commits, do merge
 git merge upstream/master
+# otherwise do rebase
+git rebase upstream/master
+
+# push to your forked repository, need to use the -f the first time after you've rebased 
+git push 
 ```
