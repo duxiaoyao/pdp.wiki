@@ -13,9 +13,11 @@ For example, instruct Pycharm to automatically reload modules upon changing by a
 
 ## ipython
 terminal ipython, ipython kernel  
-常用魔法命令(% or %%)：%autoreload, %time, %timeit, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %xdel, %reset, %cls, %who, %whos, %run, %hist  
+常用魔法命令(% or %%)：%autoreload, %time, %timeit, %script, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %xdel, %reset, %cls, %who, %whos, %run, %hist  
 
 %quickref后ctrl-enter：shows a quick reference card of features and shortcuts；%lsmagic lists all available line and cell magics；%debug? question mark shows help；  
+
+Skip a cell from running: `%%script false`  
 
 Multiple outputs for a cell:  
 ```
@@ -50,7 +52,7 @@ def g(x):
 start: nohup jupyter lab &> ~/tmp/nohup.out &  
 notebook: kernel, cell  
 
-ctrl-b: 左边栏收起或展开；ctrl-shift-d：single document mode；鼠标右键：上下文提示；method?或?method后ctrl-enter：显示帮助文档；method??或??method后ctrl-enter：显示帮助文档和源码；np.*sum*?或?np.*sum*后ctrl-enter：显示匹配的名字；tab：补全；ctrl/shift/alt-enter：运行cell/select below/insert below；ESC或ctrl-m：command mode  Enter：edit mode；Y/M/R：code/markdown/raw cell type；a/b：insert a cell above/below；c/x/v/shift-v/dd：copy/cut/paste-below/paste-up/delete；down/j/k/up：move cursor down/down/up/up cell；z/shift-z：undo/redo command；ctrl-z/ctrl-shift-z：undo/redo editing；ctrl-Shift--/shift-m：split-cell/merge-cells；  
+ctrl-b: 左边栏收起或展开；ctrl-shift-d：single document mode；鼠标右键：上下文提示；method?或?method后ctrl-enter：显示帮助文档；method??或??method后ctrl-enter：显示帮助文档和源码；np.*sum*?或?np.*sum*后ctrl-enter：显示匹配的名字；tab：补全；ctrl/shift/alt-enter：运行cell/select below/insert below；ESC或ctrl-m：command mode  Enter：edit mode；Y/M/R：code/markdown/raw cell type；a/b：insert a cell above/below；c/x/v/shift-v/dd：copy/cut/paste-below/paste-up/delete；down/j/k/up：move cursor down/down/up/up cell；z/shift-z：undo/redo command；ctrl-z/ctrl-shift-z：undo/redo editing；ctrl-Shift--/shift-m：split-cell/merge-cells；Space/Shift-Space：Scroll notebook；ESC-00：Restart notebook；  
 
 
 ### cell
