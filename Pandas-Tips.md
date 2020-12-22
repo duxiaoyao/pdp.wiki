@@ -1,17 +1,20 @@
 把季度对应的值赋予给日期dataframe  
 ```
 df_daily = pd.DataFrame({'val': range(1, 201)}, index=pd.date_range('2009-06-20', periods=200))
-quarters = df_daily.index.to_period('Q').unique().asfreq('D')
-df_quarter = pd.DataFrame({'qr_val': range(101, 101 + len(quarters))}, index=quarters)
-df_daily['qr_val'] = df_quarter.loc[df_daily.index.to_period('Q').asfreq('D'), 'qr_val'].values
-# df_daily['qr_val'] = df_daily.apply(lambda x: df_quarter.at[x.name.to_period('Q'), 'qr_val'], axis=1)
-# df_daily['qtr'] = df_daily.index.to_period('Q').asfreq('D')
-# df_daily.merge(df_quarter, how='left', left_on='qtr', right_index=True)
-df_daily.loc['2009-06-20':'2009-09-20', 'x'] = 'b'
+quarter_end_dts = df_daily.index.to_period('Q').asfreq('D').to_timestamp()
+quarter_index = quarter_end_dts.unique()
+df_quarter = pd.DataFrame({'qr_val': range(101, 101 + len(quarter_index))}, index=quarter_index)
+df_daily['qr_val'] = df_quarter.loc[quarter_end_dts, 'qr_val'].to_numpy()
+# df_daily['qr_val'] = df_quarter['qr_val'].asof(quarter_end_dts).to_numpy(dtype='int')
+# df_daily['qr_val'] = df_daily.apply(lambda x: df_quarter.at[x.name.to_period('Q').asfreq('D').to_timestamp(), 'qr_val'], axis=1)
+df3 = pd.DataFrame({'val3': [f'#{i}' for i in range(1, len(df_quarter) + 1)]}, index=[quarter_end_dt - pd.Timedelta(np.random.randint(0, 5), 'days') for quarter_end_dt in df_quarter.index])
+df_daily['val3'] = df3.asof(df_daily.index)
+df_daily.loc['2009-06-20':'2009-07-01', 'x'] = 'b'
 ```
   
 和时间处理相关的API  
 ```
+pandas: Timestamp, Period, date_range, period_range, to_datetime, to_timedelta, merge_asof  
 DataFrame: resample, idmax, idmin, asof, at_time, between_time, first, last, first_valid_index, last_valid_index, to_period, to_timestamp, asfreq, mask, where   
 Index: get_loc, asof, asof_locs, argmin, argmax, argsort, searchsorted  
 PeriodIndex: asfreq  
