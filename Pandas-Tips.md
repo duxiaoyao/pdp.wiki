@@ -1,3 +1,29 @@
+把季度对应的值赋予给日期dataframe  
+```
+df_daily = pd.DataFrame({'val': range(1, 201)}, index=pd.date_range('2009-06-20', periods=200))
+quarters = df_daily.index.to_period('Q').unique().asfreq('D')
+df_quarter = pd.DataFrame({'qr_val': range(101, 101 + len(quarters))}, index=quarters)
+df_daily['qr_val'] = df_quarter.loc[df_daily.index.to_period('Q').asfreq('D'), 'qr_val'].values
+# df_daily['qr_val'] = df_daily.apply(lambda x: df_quarter.at[x.name.to_period('Q'), 'qr_val'], axis=1)
+# df_daily['qtr'] = df_daily.index.to_period('Q').asfreq('D')
+# df_daily.merge(df_quarter, how='left', left_on='qtr', right_index=True)
+df_daily.loc['2009-06-20':'2009-09-20', 'x'] = 'b'
+```
+  
+和时间处理相关的API  
+```
+DataFrame: resample, idmax, idmin, asof, at_time, between_time, first, last, first_valid_index, last_valid_index, to_period, to_timestamp, asfreq, mask, where   
+Index: get_loc, asof, asof_locs, argmin, argmax, argsort, searchsorted  
+PeriodIndex: asfreq  
+np: where, select, argpartition, sort, diff, count_nonzero  
+```
+  
+Get all the details of student with maximum/minimum score as shown below  
+```
+df.loc[df['Score'].idxmax()]
+df.loc[df['Score'].idxmin()]
+```
+
 缺省数据发现和处理  
 ```
 total= df_train.isnull().sum().sort_values(ascending=False)
@@ -52,12 +78,6 @@ Drop duplicate rows
 df.drop_duplicates()
 df.drop_duplicates(keep='last')
 df.drop_duplicates(keep='false')
-```
-
-Get all the details of student with maximum/minimum score as shown below  
-```
-df.loc[df['Score'].idxmax()]
-df.loc[df['Score'].idxmin()]
 ```
 
 Output a dataframe without NaN values for a particular column  
