@@ -8,8 +8,13 @@ df_daily['qr_val'] = df_quarter.loc[quarter_end_dts, 'qr_val'].to_numpy()
 # df_daily['qr_val'] = df_quarter['qr_val'].asof(quarter_end_dts).to_numpy(dtype='int')
 # df_daily['qr_val'] = df_daily.apply(lambda x: df_quarter.at[x.name.to_period('Q').asfreq('D').to_timestamp(), 'qr_val'], axis=1)
 df3 = pd.DataFrame({'val3': [f'#{i}' for i in range(1, len(df_quarter) + 1)]}, index=[quarter_end_dt - pd.Timedelta(np.random.randint(0, 5), 'days') for quarter_end_dt in df_quarter.index])
-df_daily['val3'] = df3.asof(df_daily.index)
+df_daily['val3_backward'] = df3.asof(df_daily.index)
+df_daily['val3_forward'] = pd.merge_asof(df_daily, df3, left_index=True, right_index=True, direction='forward')['val3']
 df_daily.loc['2009-06-20':'2009-07-01', 'x'] = 'b'
+df_quarter
+df3
+df_daily['2009-06-24':'2009-07-04']
+df_daily['2009-09-24':'2009-10-04']
 ```
   
 和时间处理相关的API  
