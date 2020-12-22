@@ -14,11 +14,11 @@ df_daily.loc['2009-06-20':'2009-07-01', 'x'] = 'b'
   
 和时间处理相关的API  
 ```
+numpy: where, select, argpartition, sort, diff, count_nonzero  
 pandas: Timestamp, Period, date_range, period_range, to_datetime, to_timedelta, merge_asof  
 DataFrame: resample, idmax, idmin, asof, at_time, between_time, first, last, first_valid_index, last_valid_index, to_period, to_timestamp, asfreq, mask, where   
 Index: get_loc, asof, asof_locs, argmin, argmax, argsort, searchsorted  
 PeriodIndex: asfreq  
-np: where, select, argpartition, sort, diff, count_nonzero  
 ```
   
 Get all the details of student with maximum/minimum score as shown below  
