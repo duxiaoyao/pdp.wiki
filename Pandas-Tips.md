@@ -1,3 +1,31 @@
+数据转换   
+```
+df = pd.read_excel(f'select_pool_{label}_weight.xlsx', usecols=['证券代码', 'Subpool', 'weight'], dtype={'Subpool': SUBPOOL_DTYPE}, engine='openpyxl')
+df.insert(0, 'quarter', quarter)
+df = pd.concat(dfs, ignore_index=True)
+df.rename(columns={'证券代码': 'symbol', 'Subpool': 'subpool'}, inplace=True)
+df.set_index(['quarter', 'subpool', 'symbol'], inplace=True)
+start_dt = start_quarter.asfreq('D', 'start').to_timestamp().date()
+end_dt = end_quarter.asfreq('D', 'end').to_timestamp().date()
+pool.index.levels[0]  # 包括可能没用到的值，可以移除：pandas.MultiIndex.remove_unused_levels
+pool.loc[quarter].index.get_level_values(1)  # 从列中取到的值，都是有被使用的
+pool.loc[quarter].index.unique(level=1)  # 从列中取到的值，都是有被使用的
+df['eob'] = df.eob.dt.to_period('D')
+df.sort_values(by='eob', inplace=True)
+df.reset_index(drop=True, inplace=True)
+df['volume'] = df.volume.astype('int')
+df.to_feather(path, compression='lz4')
+df = pd.read_feather(get_idx_path())
+df = df.pivot(index='eob', columns='symbol').swaplevel(0, 1, axis=1).sort_index(axis=1, level=0)
+returns = pd.concat([idx_ohlcv.open.iloc[[0]], idx_ohlcv.close]).pct_change().dropna()
+stock_returns = stock_ohlcv.swaplevel(0, 1, axis=1).close.pct_change().fillna(0)
+quarterly_subpool = pool.loc[quarter].loc[label]
+subpool_weight = quarterly_subpool.weight.sum()
+quarterly_active_subpool = quarterly_subpool[quarterly_subpool.index.isin(stock_returns.columns)]
+stock_returns[quarterly_active_subpool.index].dot(quarterly_active_subpool.weight) / subpool_weight
+stock_returns.dot(pool.loc[quarter].droplevel(0).loc[stock_returns.columns].weight)
+```
+
 把季度对应的值赋予给日期dataframe  
 ```
 df_daily = pd.DataFrame({'val': range(1, 201)}, index=pd.date_range('2009-06-20', periods=200))
