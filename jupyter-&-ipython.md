@@ -41,6 +41,13 @@ jupyter lab clean
 jupyter labextension install @jupyter-widgets/jupyterlab-manager  
 jupyter labextension install jupyter-matplotlib jupyterlab-plotly plotlywidget  
 enable extension manager in jupyterlab  
+
+Upgrade:  
+npm set registry https://registry.npm.taobao.org  
+npm install -g yarn  
+yarn config set registry https://registry.npm.taobao.org  
+jupyter labextension update --all  
+
 ```
 from ipywidgets import interact
 @interact(x=1.0)
