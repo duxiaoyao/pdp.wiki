@@ -36,7 +36,7 @@ exit the debugger by typing q
 ```
 
 ## ipywidgets
-conda install ipympl ipywidgets nodejs  
+conda install ipympl ipywidgets  
 jupyter lab clean  
 jupyter labextension install @jupyter-widgets/jupyterlab-manager  
 jupyter labextension install jupyter-matplotlib jupyterlab-plotly plotlywidget  
