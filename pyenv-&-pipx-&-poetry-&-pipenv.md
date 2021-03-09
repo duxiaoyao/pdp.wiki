@@ -1,8 +1,8 @@
 pyenv: manage python versions  
 pipx: execute binaries from Python packages in isolated environments  
-pipenv: manage virtual environments and package dependencies    
+poetry / pipenv (prefer poetry over pipenv): manage virtual environments and package dependencies    
 
-**Install pyenv & pipx & pipenv**
+**Install pyenv & pipx & poetry & pipenv**
 ```
 cd ~
 sudo apt update
@@ -24,6 +24,38 @@ pip install --user pipx
 # add pipx path to $PATH in .bashrc
 .local/bin/pipx ensurepath  
 source .bashrc
+
+# poetry
+curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py | python -
+poetry init  # 在项目的根目录执行
+
+poetry env info
+poetry env use python
+
+# 运行poetry shell命令或者poetry install命令，poetry会为项目创建一个虚拟环境（poetry shell命令会直接激活创建的虚拟环境）
+poetry config virtualenvs.path  # 命令查看虚拟环境的位置
+
+poetry add fastapi[all]
+# 是否需要？？poetry没有使用pip的镜像源配置，需要在pyproject.toml 文件中添加
+[[tool.poetry.source]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple"
+poetry add -D pytest
+poetry update
+
+poetry run pytest
+poetry shell
+pytest
+exit
+
+# 默认情况下，venv是在主目录中创建的，但是如果可以直接在项目下创建venv会很好
+poetry config virtualenvs.in-project true
+poetry config --list
+poetry install
+
+poetry build  # 完成项目的构建过程，会在dist目录下生成.tar.gz和.whl两种格式的包（都可以直接通过pip install安装）
+poetry publish [--build]  # 将上一步构建好的包发布到pypi, 过程中需要填写 pypi 的账户名和密码, 或者通过poetry config pypi-token.pypi <token>设置pypi token
+
 
 pipx install pipenv
 # add pipenv environment variables in .bashrc
