@@ -7,8 +7,6 @@ Testing: pytest, pytest-asyncio, pytest-bdd, pytest-mock, pytest-benchmark, Hypo
 .gitignore: https://github.com/github/gitignore/blob/master/Python.gitignore, then add: .idea   
 git commit message : Added, Changed, Fixed, Removed, Deprecated, Security  
 
-[[pyenv & pipx & pipenv]]  
-
 [[科学计算环境]]
 
 [[设置镜像源]]
