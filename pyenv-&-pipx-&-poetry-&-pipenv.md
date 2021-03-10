@@ -181,6 +181,9 @@ pip install --user pipx --upgrade
 pipx reinstall-all
 pipx --version
 
+poetry -V
+poetry self update
+
 pipenv --version
 pipx upgrade pipenv
 pipenv --version
