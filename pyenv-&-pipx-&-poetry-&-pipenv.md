@@ -26,7 +26,15 @@ pip install --user pipx
 source .bashrc
 
 # poetry
-curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py | python -
+curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py | python # or download and run python ~/Downloads/get-poetry.py
+# enable tab completion
+poetry completions bash > /etc/bash_completion.d/poetry.bash-completion
+# or
+poetry completions bash > poetry.bash-completion
+sudo mv poetry.bash-completion /etc/bash_completion.d/
+
+poetry self update
+
 poetry init  # 在项目的根目录执行
 
 poetry env info
