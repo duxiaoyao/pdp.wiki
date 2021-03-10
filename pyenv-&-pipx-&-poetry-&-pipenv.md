@@ -27,6 +27,7 @@ source .bashrc
 
 # poetry
 curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py | python # or download and run python ~/Downloads/get-poetry.py
+source $HOME/.poetry/env
 # enable tab completion
 poetry completions bash > /etc/bash_completion.d/poetry.bash-completion
 # or
