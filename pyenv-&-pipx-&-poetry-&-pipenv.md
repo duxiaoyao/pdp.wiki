@@ -1,6 +1,6 @@
 pyenv: manage python versions  
 pipx: execute binaries from Python packages in isolated environments  
-poetry / pipenv (prefer poetry over pipenv): manage virtual environments and package dependencies    
+poetry / pipenv (**prefer poetry over pipenv**): manage virtual environments and package dependencies    
 
 **Install pyenv & pipx & poetry & pipenv**
 ```
