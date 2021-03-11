@@ -46,6 +46,8 @@ poetry new poetry-demo # create our new project
 
 poetry env info
 poetry env info --path  # get the path to your virtual environment
+poetry env list --full-path
+poetry env remove project-edtXRBsn-py3.7
 
 # 是否需要？？poetry没有使用pip的镜像源配置，需要在pyproject.toml 文件中添加
 [[tool.poetry.source]]
@@ -66,13 +68,17 @@ poetry update
 poetry show --tree
 poetry show --last
 
+poetry version prerelease
+poetry version patch
+
 poetry build  # 完成项目的构建过程，会在dist目录下生成.tar.gz和.whl两种格式的包（都可以直接通过pip install安装）
 poetry publish [--build]  # 将上一步构建好的包发布到pypi, 过程中需要填写 pypi 的账户名和密码, 或者通过poetry config pypi-token.pypi <token>设置pypi token
 
 # 默认情况下，venv是在主目录中创建的，但是如果可以直接在项目下创建venv会很好
 poetry config virtualenvs.in-project true
 poetry install
-
+poetry install --no-dev
+poetry install -n
 
 pipx install pipenv
 # add pipenv environment variables in .bashrc
