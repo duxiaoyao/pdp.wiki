@@ -66,7 +66,7 @@ exit
 poetry update
 
 poetry show --tree
-poetry show --last
+poetry show --latest
 
 poetry version prerelease
 poetry version patch
