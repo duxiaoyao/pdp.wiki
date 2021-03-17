@@ -55,7 +55,7 @@ name = "aliyun"
 url = "https://mirrors.aliyun.com/pypi/simple"
 default = true
 
-poetry add fastapi[all]
+poetry add fastapi uvicorn[standard]
 poetry add -D pytest
 
 poetry run pytest
