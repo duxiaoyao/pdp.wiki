@@ -2,6 +2,8 @@ pyenv: manage python versions
 pipx: execute binaries from Python packages in isolated environments  
 poetry / pipenv (**prefer poetry over pipenv**): manage virtual environments and package dependencies    
 
+Ref: [Setting Up a Modern Python Development Environment on Ubuntu 20.04](https://www.laac.dev/blog/setting-up-modern-python-development-environment-ubuntu-20/)  
+
 **Install pyenv & pipx & poetry & pipenv**
 ```
 cd ~
@@ -33,6 +35,8 @@ poetry completions bash > /etc/bash_completion.d/poetry.bash-completion
 # or
 poetry completions bash > poetry.bash-completion
 sudo mv poetry.bash-completion /etc/bash_completion.d/
+
+install poetry plugin for pycharm/vscode
 
 poetry self update
 
@@ -114,6 +118,7 @@ pipx --version
 pip install --user pipx --upgrade
 pipx -h
 pipx list
+pipx install awscli
 pipx run cookiecutter
 pipx install cookiecutter
 pipx uninstall cookiecutter
@@ -243,3 +248,4 @@ cd ~/projects/emrobot
 git pull
 pipenv install --deploy
 ```
+
