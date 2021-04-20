@@ -3,8 +3,9 @@
 用Docker的时候，一般是一个容器只包含一个程序项目，关于这个程序的监控、健康等内容，在容器外通过k8s等集群管理去做，所以容器本身只需要保证自己的程序能够运行起来就行了。
 
 ### 安装Docker
-Follow the section _Install using the repository_ from [Get Docker CE for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/)  
-Follow [Post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/)  
+Follow the section _Install using the repository_ from [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)  
+Follow [Post-installation steps for Linux](https://docs.docker.com/engine/install/linux-postinstall/)  
+More: [Get Started](https://docs.docker.com/get-started/), [Python-specific getting started guide](https://docs.docker.com/language/python/)  
 ```
 # manage docker as a non-root user  
 sudo usermod -aG docker dejavu
