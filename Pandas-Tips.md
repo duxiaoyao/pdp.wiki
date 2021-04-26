@@ -3,6 +3,19 @@ Misc
 df[(df.A.ne(0)&df.B.ne(0))&((df.A+df.B)/2).gt(15)].first_valid_index()
 ```
 
+简单收益率 和 对数收益率
+```
+df['Returns'] = df['close'] / df['close'].shift(1) - 1 
+df['cumulative_returns'] = (1 + df['Returns']).cumprod() - 1 
+
+df['cumulative_returns'] = df['close'] / df['close'].iloc[0] - 1
+df['Returns'] = (1 + df['cumulative_returns']) / (1 + df['cumulative_returns']).shift(1) - 1
+
+df['log_return'] = np.log(1 + df['Returns'])
+df['log_cum_return'] = np.cumsum(df['log_return'])
+df['cumulative_returns'] = np.expm1(df['log_cum_return'])
+```
+
 数据转换   
 ```
 df = pd.read_excel(f'select_pool_{label}_weight.xlsx', usecols=['证券代码', 'Subpool', 'weight'], dtype={'Subpool': SUBPOOL_DTYPE}, engine='openpyxl')
