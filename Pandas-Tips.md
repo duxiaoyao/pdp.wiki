@@ -3,7 +3,7 @@ Misc
 df[(df.A.ne(0)&df.B.ne(0))&((df.A+df.B)/2).gt(15)].first_valid_index()
 ```
 
-简单收益率 和 对数收益率
+简单收益率/累积收益率 和 对数收益率/累积收益率
 ```
 df['Returns'] = df['close'] / df['close'].shift(1) - 1 
 df['cumulative_returns'] = (1 + df['Returns']).cumprod() - 1 
