@@ -5,11 +5,11 @@ df[(df.A.ne(0)&df.B.ne(0))&((df.A+df.B)/2).gt(15)].first_valid_index()
 
 简单收益率/累积收益率 和 对数收益率/累积收益率
 ```
-df['Returns'] = df['close'] / df['close'].shift(1) - 1 
+df['Returns'] = df['close'].pct_change()
 df['cumulative_returns'] = (1 + df['Returns']).cumprod() - 1 
 
 df['cumulative_returns'] = df['close'] / df['close'].iloc[0] - 1
-df['Returns'] = (1 + df['cumulative_returns']) / (1 + df['cumulative_returns']).shift(1) - 1
+df['Returns'] = (1 + df['cumulative_returns']).pct_change()
 
 df['log_return'] = np.log(1 + df['Returns'])
 df['log_cum_return'] = np.cumsum(df['log_return'])
