@@ -1,5 +1,11 @@
 **现在应该用jupyterlab**  
-Jupyter notebook 是一个很强大的交互式和展示数据科学项目的工具，它可以作为一个开发文档，包含代码、解释说明文字、代码运行结果、数学公式等等，功能非常强大，也是现在非常流行的工具。
+Jupyter notebook 是一个很强大的交互式和展示数据科学项目的工具，它可以作为一个开发文档，包含代码、解释说明文字、代码运行结果、数学公式等等，功能非常强大，也是现在非常流行的工具。  
+
+## New - 2021-05
+pip install ipython  
+pip install jupyterlab  
+pip install ipywidgets   
+[optional] pip install ipyparallel  
 
 ## jupyterlab-lsp: Coding assistance for JupyterLab
 code navigation + hover suggestions + linters + autocompletion + rename, using Language Server Protocol  
@@ -20,10 +26,12 @@ For example, instruct Pycharm to automatically reload modules upon changing by a
 ```
 
 ## ipython
-terminal ipython, ipython kernel  
+shell + kernel   
+autocompletion: Tab  
+? ?? help %quickref %lsmagic    
+history: %history, %recall, %rerun  
+shell command: !  
 常用魔法命令(% or %%)：%autoreload, %time, %timeit, %script, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %xdel, %reset, %cls, %who, %whos, %run, %hist  
-
-%quickref后ctrl-enter：shows a quick reference card of features and shortcuts；%lsmagic lists all available line and cell magics；%debug? question mark shows help；  
 
 Skip a cell from running: `%%script false`  
 
