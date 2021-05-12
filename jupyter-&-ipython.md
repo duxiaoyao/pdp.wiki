@@ -1,8 +1,9 @@
 **现在应该用jupyterlab**  
 Jupyter notebook 是一个很强大的交互式和展示数据科学项目的工具，它可以作为一个开发文档，包含代码、解释说明文字、代码运行结果、数学公式等等，功能非常强大，也是现在非常流行的工具。  
 
-## TL;DR ipython, jupyterlab and matplotlib & plotly in jupyterlab
-pip install ipython jupyterlab ipywidgets matplotlib ipympl plotly kaleido   
+## TL;DR: ipython, jupyterlab, python debugger in jupyterlab and matplotlib & plotly in jupyterlab
+pip install ipython jupyterlab xeus-python ipywidgets matplotlib ipympl plotly kaleido   
+python debugger: switch kernel from ipython to xpython  
 
 ## jupyterlab-lsp: Coding assistance for JupyterLab
 code navigation + hover suggestions + linters + autocompletion + rename, using Language Server Protocol  
