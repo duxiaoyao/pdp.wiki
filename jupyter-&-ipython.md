@@ -52,17 +52,7 @@ exit the debugger by typing q
 ```
 
 ## ipywidgets
-conda install jupyterlab ipympl ipywidgets  
-jupyter lab clean  
-jupyter labextension install jupyter-matplotlib
-jupyter install labextension jupyterlab-plotly plotlywidget  
-enable extension manager in jupyterlab  
-
-Upgrade:  
-npm set registry https://registry.npm.taobao.org  
-npm install -g yarn  
-yarn config set registry https://registry.npm.taobao.org  
-jupyter labextension update --all  
+Prerequisite: pip install jupyterlab ipywidgets  
 
 ```
 from ipywidgets import interact
@@ -70,6 +60,13 @@ from ipywidgets import interact
 def g(x):
     return x**2
 ```
+
+### Matplotlib JupyterLab Integration
+conda install ipympl  
+Usage: %matplotlib widget  
+
+### Plotly JupyterLab Integration
+Just works and nothing required now  
 
 ## jupyterlab
 start: nohup jupyter lab &> ~/tmp/nohup.out &  
