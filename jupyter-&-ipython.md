@@ -1,8 +1,8 @@
 **现在应该用jupyterlab**  
-Jupyter notebook 是一个很强大的交互式和展示数据科学项目的工具，它可以作为一个开发文档，包含代码、解释说明文字、代码运行结果、数学公式等等，功能非常强大，也是现在非常流行的工具。  
+    
 
 ## TL;DR: ipython, jupyterlab, python debugger in jupyterlab and matplotlib & plotly in jupyterlab
-pip install ipython jupyterlab xeus-python ipywidgets matplotlib ipympl plotly kaleido   
+pip install ipython xeus-python jupyterlab ipywidgets matplotlib ipympl kaleido plotly   
 python debugger: switch kernel from ipython to xpython  
 
 ## jupyterlab-lsp: Coding assistance for JupyterLab
@@ -31,23 +31,6 @@ history: %history, %recall, %rerun
 shell command: !  
 常用魔法命令(% or %%)：%autoreload, %time, %timeit, %script, %prun, %lprun, %debug, %pdb, %xmode, %memit, %mprun, %store, %xdel, %reset, %cls, %who, %whos, %run, %hist  
 
-Skip a cell from running: `%%script false`  
-
-Multiple outputs for a cell:  
-```
-from IPython.core.interactiveshell import InteractiveShell
-InteractiveShell.ast_node_interactivity = 'all'
-```
-
-%debug
-```
-Try introducing a bug in the code (e.g., use an incorrect variable name: points.append((x, y2, True)))
-run the cell
-after the exception occurs, run the %debug magic in a new cell to enter an interactive debugger
-type h for a help menu, and help <keyword> for help on keyword
-type p x to print the value of x
-exit the debugger by typing q
-```
 
 ## ipywidgets
 Prerequisite: pip install jupyterlab ipywidgets  
@@ -72,6 +55,23 @@ notebook: kernel, cell
 
 ctrl-b: 左边栏收起或展开；ctrl-shift-d：single document mode；鼠标右键：上下文提示；method?或?method后ctrl-enter：显示帮助文档；method??或??method后ctrl-enter：显示帮助文档和源码；np.\*sum\*?或?np.\*sum\*后ctrl-enter：显示匹配的名字；tab：补全；ctrl/shift/alt-enter：运行cell/select below/insert below；ESC或ctrl-m：command mode  Enter：edit mode；Y/M/R：code/markdown/raw cell type；a/b：insert a cell above/below；c/x/v/shift-v/dd：copy/cut/paste-below/paste-up/delete；down/j/k/up：move cursor down/down/up/up cell；z/shift-z：undo/redo command；ctrl-z/ctrl-shift-z：undo/redo editing；ctrl-Shift--/shift-m：split-cell/merge-cells；Space/Shift-Space：Scroll notebook；ESC-00：Restart notebook；  
 
+Skip a cell from running: `%%script false`  
+
+Multiple outputs for a cell:  
+```
+from IPython.core.interactiveshell import InteractiveShell
+InteractiveShell.ast_node_interactivity = 'all'
+```
+
+%debug
+```
+Try introducing a bug in the code (e.g., use an incorrect variable name: points.append((x, y2, True)))
+run the cell
+after the exception occurs, run the %debug magic in a new cell to enter an interactive debugger
+type h for a help menu, and help <keyword> for help on keyword
+type p x to print the value of x
+exit the debugger by typing q
+```
 
 ### cell
 code cell: 左侧会有一个标签 In [1] ，这里的数字表示该代码块运行的次序，即在该 notebook 中，如果没有执行，显示的是 In [ ]  
