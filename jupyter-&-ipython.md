@@ -9,8 +9,7 @@ python debugger: switch kernel from ipython to xpython
 code navigation + hover suggestions + linters + autocompletion + rename, using Language Server Protocol  
 ```
 conda install jupyter-lsp 
-conda install python-language-server
-jupyter labextension install @krassowski/jupyterlab-lsp
+conda install python-language-server[all]
 ```
 
 ## useful 3rd-party extensions
