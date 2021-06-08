@@ -10,6 +10,12 @@ cd ~
 sudo apt update
 sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 curl https://pyenv.run | bash
+# Put these lines into ~/.profile before the part that sources ~/.bashrc
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init --path)"
+# Add pyenv into your shell by running the output of pyenv init - to enable autocompletion and all subcommands
+echo 'eval "$(pyenv init -)"' >> ~/.bashrc
 
 # pyenv install 3.7.3
 # fix the slow speed issue: download python to .pyenv/cache then install
