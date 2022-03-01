@@ -34,17 +34,14 @@ pip install --user pipx
 source .bashrc
 
 # poetry
-curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py | python # or download and run python ~/Downloads/get-poetry.py
-source $HOME/.poetry/env
+pipx install poetry
 # enable tab completion
-poetry completions bash > /etc/bash_completion.d/poetry.bash-completion
-# or
-poetry completions bash > poetry.bash-completion
-sudo mv poetry.bash-completion /etc/bash_completion.d/
+poetry completions bash > /tmp/poetry
+sudo mv /tmp/poetry /etc/bash_completion.d/
 
 install poetry plugin for pycharm/vscode
 
-poetry self update
+pipx upgrade poetry
 
 poetry config --list
 # 运行poetry shell命令或者poetry install命令，poetry会为项目创建一个虚拟环境（poetry shell命令会直接激活创建的虚拟环境）
