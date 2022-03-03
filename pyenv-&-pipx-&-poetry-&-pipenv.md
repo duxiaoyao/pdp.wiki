@@ -2,7 +2,7 @@ pyenv: manage python versions
 pipx: execute binaries from Python packages in isolated environments  
 poetry / pipenv (**prefer poetry over pipenv**): manage virtual environments and package dependencies    
 
-Ref: [Setting Up a Modern Python Development Environment on Ubuntu 20.04](https://www.laac.dev/blog/setting-up-modern-python-development-environment-ubuntu-20/)  
+Ref: [Python Best Practices for a New Project in 2021](https://mitelman.engineering/blog/automating-python-best-practices-for-a-new-project/)  
 
 **Install pyenv & pipx & poetry & pipenv**
 ```
