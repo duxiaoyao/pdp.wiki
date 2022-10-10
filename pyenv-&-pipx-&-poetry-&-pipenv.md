@@ -36,8 +36,7 @@ source .bashrc
 # poetry
 pipx install poetry
 # enable tab completion
-poetry completions bash > /tmp/poetry
-sudo mv /tmp/poetry /etc/bash_completion.d/
+poetry completions bash >> ~/.bash_completion
 
 install poetry plugin for pycharm/vscode
 
@@ -83,6 +82,7 @@ poetry publish [--build]  # 将上一步构建好的包发布到pypi, 过程中�
 
 # 默认情况下，venv是在主目录中创建的，但是如果可以直接在项目下创建venv会很好
 poetry config virtualenvs.in-project true
+
 poetry install
 poetry install --no-dev
 poetry install -n
