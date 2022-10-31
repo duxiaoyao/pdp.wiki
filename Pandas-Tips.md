@@ -1,5 +1,8 @@
 Misc  
 ```
+#TODO 如何计算最大回撤？
+
+
 df[(df.A.ne(0)&df.B.ne(0))&((df.A+df.B)/2).gt(15)].first_valid_index()
 ```
 
