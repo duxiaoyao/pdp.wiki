@@ -1,10 +1,10 @@
 pyenv: manage python versions  
 pipx: execute binaries from Python packages in isolated environments  
-poetry / pipenv (**prefer poetry over pipenv**): manage virtual environments and package dependencies    
+poetry: manage virtual environments and package dependencies    
 
 Ref: [Python Best Practices for a New Project in 2021](https://mitelman.engineering/blog/automating-python-best-practices-for-a-new-project/)  
 
-**Install pyenv & pipx & poetry & pipenv**
+**Install pyenv & pipx & poetry**
 ```
 cd ~
 sudo apt update
@@ -134,52 +134,6 @@ vi ~/.local/bin/pipx
 pipx reinstall-all
 ```
 
-**pipenv Usage**
-```
-# use pipx to install pipenv. pipenv is meant to be a global binary and pipx makes updating it very easy.
-pipx install pipenv
-# use pipx upgrade pipenv
-pipenv --version
-pipx upgrade pipenv
-pipenv --version
-
-# install an environment with a predefined Pipfile. By default it will install development and production packages
-pipenv install
-# install an environment with a predefined Pipfile with production settings
-pipenv install --deploy
-# gegenerate the Pipfile.lock
-pipenv lock
-
-pipenv shell
-pipenv run
-# upgrade all packages and lock
-pipenv update
-pipenv install requests
-pipenv uninstall requests
-
-pipenv --help
-pipenv --venv
-# remove the virtualenv before deleting the project from the disk 
-# warning: otherwise need manually create the virtualenv under ~/.local/share/virtualenvs/
-pipenv --rm
-
-# integrate pipenv with pyenv so if you want to install an environment with a version of Python that isn't on your system, pyenv will automatically install it and use it for that environment. 
-pipenv --python 3.7.3
-
-# install a pipenv with miniconda3 (conda Python or data science)
-pyenv install miniconda3-4.3.30
-pyenv local miniconda3-4.3.30
-pipenv install
-
-# upgrade python version for a project (for example from 3.7.2 to 3.7.3)
-cd <project-root>
-pipenv --python 3.7.3
-pipenv install
-pipenv update
-
-# pipenv in docker: https://tech.zarmory.com/2018/09/docker-multi-stage-builds-for-python-app.html#pipenv
-pipenv install --system --deploy
-```
 
 ## Upgrade python  
 ```
