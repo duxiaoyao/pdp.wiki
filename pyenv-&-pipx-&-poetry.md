@@ -86,15 +86,6 @@ poetry config virtualenvs.in-project true
 poetry install
 poetry install --no-dev
 poetry install -n
-
-pipx install pipenv
-# add pipenv environment variables in .bashrc
-> # set pipenv environment variables
-> #export PIPENV_VENV_IN_PROJECT=1
-> export PIPENV_PYPI_MIRROR=https://mirrors.aliyun.com/pypi/simple
-> # enable shell completion
-> eval "$(pipenv --completion)"
-source .bashrc
 ```
 
 **pyenv usage**
@@ -159,15 +150,7 @@ pipx reinstall-all
 pipx --version
 
 poetry -V
-poetry self update
-
-pipenv --version
-pipx upgrade pipenv
-pipenv --version
-# upgrade python version for a project (for example from 3.7.3 to 3.7.4)
-cd <project-root>
-pipenv --python 3.7.4
-pipenv update -d
+pipx upgrade poetry
 ```
 
 ## project setup  
