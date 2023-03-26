@@ -26,6 +26,7 @@ pyenv global 3.7.3
 
 pip config set global.index-url https://mirrors.aliyun.com/pypi/simple  
 pip config set install.trusted-host mirrors.aliyun.com  
+pip config set require-virtualenv true  
 pip install --upgrade pip
 
 pip install --user pipx
