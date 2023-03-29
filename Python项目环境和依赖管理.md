@@ -1,3 +1,16 @@
+# Python项目环境和依赖管理
+三种方式分别适应不同的场景：
+1. [极简场景：Python自带的 pip + venv](##极简场景-python自带的-pip-venv)
+1. [通用场景：pyenv + pipx + poetry](##通用场景-pyenv-pipx-poetry)
+1. [容器场景：Docker + 容器的系统Python]
+
+注：鉴于科学计算Python的快速发展，直接使用pip安装numpy等科学计算领域的包不再是个问题，**不再推荐基于conda管理环境和依赖**。
+
+## 极简场景：Python自带的 pip + venv
+### pip
+[[设置镜像源#pip]]
+
+## 通用场景：pyenv + pipx + poetry
 pyenv: manage python versions  
 pipx: execute binaries from Python packages in isolated environments  
 poetry: manage virtual environments and package dependencies    
@@ -189,4 +202,8 @@ cd ~/projects/emrobot
 git pull
 pipenv install --deploy
 ```
+
+## 容器场景：Docker + 容器的系统Python
+比如基于容器的部署环境和开发环境  
+没有隔离和隔离的需求，在升级Python版本、环境和依赖时，更新镜像  
 
