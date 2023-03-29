@@ -2,8 +2,7 @@
 1. [极简场景：Python自带的 pip + venv](#极简场景python自带的-pip-venv)
 1. [通用场景：pyenv + pipx + poetry](#通用场景pyenv-pipx-poetry)
 1. [容器场景：Docker + 容器的系统Python](#容器场景docker--容器的系统python)
-1. [科学场景: conda](#科学场景conda)
-注：鉴于科学计算Python的快速发展，直接使用pip安装numpy等科学计算领域的包不再是个问题，**不再推荐基于conda管理环境和依赖**。
+1. [科学场景: conda](#科学场景-conda)
 
 
 # 极简场景：Python自带的 pip + venv
@@ -211,7 +210,7 @@ pipenv install --deploy
 
 
 # 科学场景: conda
-鉴于科学计算Python的快速发展，直接使用pip安装numpy等科学计算领域的包不再是个问题，**不再推荐基于conda管理环境和依赖**
+**不再推荐基于conda管理环境和依赖**：鉴于科学计算Python的快速发展，直接使用pip安装numpy等科学计算领域的包已不再是问题  
 
 ## Better practice  
 **2021-05-12: 推荐使用pyenv + pipx + poetry，不再推荐conda**  
