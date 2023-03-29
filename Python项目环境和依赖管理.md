@@ -6,9 +6,56 @@
 
 
 # 极简场景：Python自带的 pip + venv
-[设置pip镜像源](设置镜像源#pip)  
 
+**要点**  
+1. [设置pip镜像源](设置镜像源#pip)  
+1. 安装包时，不要安装到系统python环境，安装到项目虚拟环境 或者 用户个人环境(per-user installation，pip命令加上 --user)
+1. pip常用选项
+   - -U or --upgrade: upgrade an already installed packages
+   - freeze dependencies: pip freeze
+   - -r: pip install -r requirements.txt (install all dependencies in a Requirements File)
+   - --user: install packages that are isolated to the current user
+   - --index-url: install from an alternate index
+   - --extra-index-url: search an additional index during install
+   - -e or --editable: install packages from source in development mode, meaning that changes to the source directory will immediately affect the installed package without needing to re-install
+   - --pre: install pre-releases (find pre-release and development versions, in addition to stable versions. By default, pip only finds stable versions.)
+   - install from source: pip install <path> or pip install -e <path> 
+   - install from local archives: pip install ./downloads/requests-2.18.4.tar.gz
+   - install from a local directory containing archives (and don’t check PyPI): pip install --no-index --find-links=/local/dir/ requests
 
+**Linux/Unix/MacOS**
+```
+python -V
+python -m pip -V
+python -m venv env
+source env/bin/activate
+pip install --upgrade pip
+pip install httpx[http2]
+pip list
+pip freeze > requirements.txt
+deactivate
+rm -rf env  # caution: deactivate first before deleting a virtual environment
+
+env1\bin\python -m pip freeze > requirements.txt
+env2\bin\python -m pip install -r requirements.txt
+```
+
+**Windows**
+```
+py -V
+py -m pip -V
+py -m venv env
+env\Scripts\activate.bat
+pip install --upgrade pip
+pip install httpx[http2]
+pip list
+pip freeze > requirements.txt
+deactivate
+rm -rf env  # caution: deactivate first before deleting a virtual environment
+
+env1\Scripts\python -m pip freeze > requirements.txt
+env2\Scripts\python -m pip install -r requirements.txt
+```
 
 # 通用场景：pyenv + pipx + poetry
 pyenv: manage python versions  
