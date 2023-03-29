@@ -10,7 +10,14 @@
 **要点**  
 1. [设置pip镜像源](设置镜像源#pip)  
 1. 安装包时，不要安装到系统python环境，安装到项目虚拟环境 或者 用户个人环境(per-user installation，pip命令加上 --user)
-1. pip常用选项
+1. venv
+   - python -m venv -h
+   - Update the Core Dependencies: python -m venv env --upgrade-deps (automatically poll PyPI for the newest versions of pip and setuptools and install them if the local wheel isn’t up-to-date)
+   - Change the Command Prompt: python -m venv env --prompt="dev-env"
+   - Overwrite Existing Environments: python -m venv env --clear (discarded the existing virtual environment with the same name and created a new default virtual environment without the previously installed packages)
+   - Create Multiple Virtual Environments at Once: python -m venv env /home/name/virtualenvs/venv-copy
+1. pip
+   - python -m pip -h
    - -U or --upgrade: upgrade an already installed packages
    - freeze dependencies: pip freeze
    - -r: pip install -r requirements.txt (install all dependencies in a Requirements File)
