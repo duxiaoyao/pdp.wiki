@@ -2,7 +2,7 @@
 三种方式分别适应不同的场景：
 1. [极简场景：Python自带的 pip + venv](##极简场景-python自带的-pip-venv)
 1. [通用场景：pyenv + pipx + poetry](##通用场景-pyenv-pipx-poetry)
-1. [容器场景：Docker + 容器的系统Python]
+1. [容器场景：Docker + 容器的系统Python](##容器场景-docker-容器的系统python)
 
 注：鉴于科学计算Python的快速发展，直接使用pip安装numpy等科学计算领域的包不再是个问题，**不再推荐基于conda管理环境和依赖**。
 
