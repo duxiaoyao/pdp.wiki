@@ -4,6 +4,12 @@
 1. [容器场景：Docker + 容器的系统Python](#容器场景docker--容器的系统python)
 1. [科学场景: conda](#科学场景-conda)
 
+Notes:  
+- pyenv: manage python versions
+- venv: manage virtual environments
+- pipx: install and run Python Applications in Isolated Environments
+- poetry: manage virtual environments, dependency, packaging and publishing
+
 
 # 极简场景：Python自带的 pip + venv
 
@@ -261,6 +267,7 @@ pipenv install --deploy
 # 容器场景：Docker + 容器的系统Python
 比如基于容器的部署环境和开发环境  
 没有隔离和隔离的需求，在升级Python版本、环境和依赖时，更新镜像  
+推荐使用 slim package such as python:3.11.2-slim  
 
 
 # 科学场景: conda
