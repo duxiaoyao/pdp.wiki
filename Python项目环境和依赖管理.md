@@ -39,35 +39,38 @@ Notes:
 **Linux/Unix/MacOS**
 ```
 python -V
+which python
 python -m pip -V
-python -m venv env
-source env/bin/activate
+python -m venv venv
+source venv/bin/activate
 pip install --upgrade pip
 pip install httpx[http2]
 pip list
 pip freeze > requirements.txt
 deactivate
-rm -rf env  # caution: deactivate first before deleting a virtual environment
+rm -rf venv
 
-env1\bin\python -m pip freeze > requirements.txt
-env2\bin\python -m pip install -r requirements.txt
+venv1\bin\python -m pip freeze > requirements.txt
+venv2\bin\python -m pip install -r requirements.txt
 ```
 
-**Windows**
+**Windows PowerShell**
 ```
-py -V
-py -m pip -V
-py -m venv env
-env\Scripts\activate.bat
+python -V
+where.exe python
+$ENV:PATH
+python -m pip -V
+python -m venv venv
+venv\Scripts\activate
 pip install --upgrade pip
 pip install httpx[http2]
 pip list
 pip freeze > requirements.txt
 deactivate
-rm -rf env  # caution: deactivate first before deleting a virtual environment
+rm -rf venv
 
-env1\Scripts\python -m pip freeze > requirements.txt
-env2\Scripts\python -m pip install -r requirements.txt
+venv1\Scripts\python -m pip freeze > requirements.txt
+venv2\Scripts\python -m pip install -r requirements.txt
 ```
 
 # 通用场景：pyenv + pipx + poetry
