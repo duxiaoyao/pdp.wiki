@@ -293,7 +293,7 @@ pipenv install --deploy
 poetry new jl
 cd jl
 #!!! use aliyun pypi
-poetry add pandas numexpr bottleneck pyarrow openpyxl numba cython scipy scikit-learn tabulate[widechars] matplotlib mplfinance seaborn plotly kaleido jupyterlab xeus-python ipywidgets ipympl statsmodels
+poetry add pandas numexpr bottleneck pyarrow openpyxl numba cython scipy scikit-learn tabulate[widechars] matplotlib mplfinance seaborn plotly kaleido jupyterlab xeus-python ipympl statsmodels
 poetry add typer[all] rich[jupyter] pydantic line_profiler pandas-profiling 
 poetry add ta-lib gm quantstats 
 ```
@@ -301,7 +301,7 @@ poetry add ta-lib gm quantstats
 ## 常用工具
 Helpers: conda/miniconda, ipython, jupyterlab  
 Analytics: Numpy, Scipy, Pandas  
-Visualization: ipywidgets(required by matplotlib & Plotly in jupyterlab), Matplotlib + ipympl(support Matplotlib in jupyterlab) + mplfinance + Seaborn, Plotly + Dash, tabulate[widechars]  
+Visualization: Matplotlib + ipympl(support Matplotlib in jupyterlab) + mplfinance + Seaborn, Plotly + Dash, tabulate[widechars]  
 Machine learning: Scikit-learn, PyTorch, PyCaret, jieba, NLTK, spaCy  
 Optimization: Numba, Cython / Pybind11 / Boost.Python, CuPy, NVIDIA CUDA / AMD ROC / Intel® Distribution for Python  
 Multiprocessing and parallization: Ray / Dask, modin  
@@ -334,7 +334,7 @@ conda update --all
 ```
 4. prepare quant
 ```
-conda install numpy scipy pandas numexpr bottleneck numba cython openpyxl scikit-learn statsmodels tabulate[widechars] matplotlib mplfinance seaborn plotly dash kaleido ipython xeus-python jupyterlab ipympl ipywidgets  
+conda install numpy scipy pandas numexpr bottleneck numba cython openpyxl scikit-learn statsmodels tabulate[widechars] matplotlib mplfinance seaborn plotly dash kaleido ipython xeus-python jupyterlab ipympl  
 conda install ray # or conda install dask distributed fastparquet 
 conda install typer[all] rich[jupyter] pydantic line_profiler pandas-profiling cufflinks
 ```
