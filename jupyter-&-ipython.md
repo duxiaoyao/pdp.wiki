@@ -2,7 +2,7 @@
     
 
 ## TL;DR: ipython, jupyterlab, python debugger in jupyterlab and matplotlib & plotly in jupyterlab
-pip install ipython xeus-python jupyterlab ipywidgets matplotlib ipympl kaleido plotly   
+pip install ipython xeus-python jupyterlab matplotlib ipympl kaleido plotly   
 python debugger: switch kernel from ipython to xpython  
 
 ## jupyterlab-lsp: Coding assistance for JupyterLab
