@@ -1,13 +1,13 @@
 三种方式分别适应不同的场景：
 1. [极简场景：Python自带的 pip + venv](#极简场景python自带的-pip--venv)  适合不用开发维护代码库的非开发环境
-1. [通用场景：pyenv + pipx + poetry](#通用场景pyenv--pipx--poetry)  适合开发环境，管理和更新依赖，为其他场景输出 requirements.txt 
+1. [通用场景：pipx + pyenv + poetry](#通用场景pipx--pyenv--poetry)  适合开发环境，管理和更新依赖，为其他场景输出 requirements.txt 
 1. [容器场景：Docker + 容器的系统Python](#容器场景docker--容器的系统python)  适合部署环境
 1. [科学场景: conda](#科学场景-conda)
 
 Notes:  
+- pipx: install and run Python Applications in Isolated Environments **务必使用system python安装**
 - pyenv: manage python versions
 - venv: manage virtual environments
-- pipx: install and run Python Applications in Isolated Environments
 - poetry: manage virtual environments, dependency, packaging and publishing
 
 
@@ -77,17 +77,33 @@ venv1\Scripts\python -m pip freeze > requirements.txt
 venv2\Scripts\python -m pip install -r requirements.txt
 ```
 
-# 通用场景：pyenv + pipx + poetry
+# 通用场景：pipx + pyenv + poetry
+pipx: execute binaries from Python packages in isolated environments **务必使用system python安装**  
 pyenv: manage python versions  
-pipx: execute binaries from Python packages in isolated environments  
 poetry: manage virtual environments and package dependencies    
 
 Ref: [Python Best Practices for a New Project in 2021](https://mitelman.engineering/blog/automating-python-best-practices-for-a-new-project/)  
 
-**Install pyenv & pipx & poetry**
+**Install pipx & pyenv & poetry**
 ```
 cd ~
-sudo apt update
+sudo apt update & sudo apt upgrade
+
+# install pipx
+
+# 如果有问题，使用 /usr/bin/pip 或者 /usr/bin/python3 -m pip
+pip config set global.index-url https://mirrors.aliyun.com/pypi/simple  
+pip config set install.trusted-host mirrors.aliyun.com  
+pip config set require-virtualenv true  
+pip install --upgrade pip
+
+pip install --user pipx
+# add pipx path to $PATH in .bashrc
+.local/bin/pipx ensurepath  
+source .bashrc
+
+# install pyenv
+
 sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 curl https://pyenv.run | bash
 # Put these lines into ~/.profile before the part that sources ~/.bashrc
@@ -103,16 +119,6 @@ mkdir .pyenv/cache
 cd .pyenv/cache
 wget -c https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 pyenv global 3.7.3
-
-pip config set global.index-url https://mirrors.aliyun.com/pypi/simple  
-pip config set install.trusted-host mirrors.aliyun.com  
-pip config set require-virtualenv true  
-pip install --upgrade pip
-
-pip install --user pipx
-# add pipx path to $PATH in .bashrc
-.local/bin/pipx ensurepath  
-source .bashrc
 
 # poetry
 pipx install poetry
@@ -190,7 +196,7 @@ pyenv uninstall 3.7.2
 ```
 pipx --version
 # upgrade pipx
-pip install --user pipx --upgrade
+/usr/bin/pip install --user pipx --upgrade
 pipx -h
 pipx list
 pipx install awscli
@@ -199,6 +205,7 @@ pipx install cookiecutter
 pipx uninstall cookiecutter
 pipx upgrade-all
 
+# 不需要改，使用系统python
 # upgrade python version for pipx and managed packages (for example from 3.7.2 to 3.7.3)
 # change python version to run the script
 vi ~/.local/bin/pipx
