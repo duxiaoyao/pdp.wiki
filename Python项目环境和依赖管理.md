@@ -115,20 +115,20 @@ pipx install poetry
 # enable tab completion
 poetry completions bash >> ~/.bash_completion
 
+# config poetry
+poetry config --list
+poetry config virtualenvs.prefer-active-python true
+# 默认情况下，venv是在主目录中创建的，但是如果可以直接在项目下创建venv会很好
+poetry config virtualenvs.in-project true
+# 运行poetry shell命令或者poetry install命令，poetry会为项目创建一个虚拟环境（poetry shell命令会直接激活创建的虚拟环境）
+poetry config virtualenvs.path  # 命令查看虚拟环境的位置
+poetry config virtualenvs.path --unset
+
 install poetry plugin for pycharm/vscode
 
 pipx upgrade poetry
 
-# config poetry
-poetry config --list
-# 运行poetry shell命令或者poetry install命令，poetry会为项目创建一个虚拟环境（poetry shell命令会直接激活创建的虚拟环境）
-poetry config virtualenvs.path  # 命令查看虚拟环境的位置
-poetry config virtualenvs.path --unset
-poetry config virtualenvs.prefer-active-python true
-# 默认情况下，venv是在主目录中创建的，但是如果可以直接在项目下创建venv会很好
-poetry config virtualenvs.in-project true
-
-
+# use poetry for project
 poetry init  # Initialising a pre-existing project, 在项目的根目录执行
 poetry new poetry-demo # create our new project
 
@@ -137,11 +137,8 @@ poetry env info --path  # get the path to your virtual environment
 poetry env list --full-path
 poetry env remove project-edtXRBsn-py3.7
 
-# 是否需要？？poetry没有使用pip的镜像源配置，需要在pyproject.toml 文件中添加
-[[tool.poetry.source]]
-name = "aliyun"
-url = "https://mirrors.aliyun.com/pypi/simple"
-default = true
+# poetry没有使用pip的镜像源配置，需要在 pyproject.toml 文件中添加
+poetry source add -d aliyun https://mirrors.aliyun.com/pypi/simple
 
 poetry add fastapi uvicorn[standard]
 poetry add -D pytest
