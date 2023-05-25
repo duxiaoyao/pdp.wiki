@@ -59,13 +59,14 @@ venv2\bin\python -m pip install -r requirements.txt
 python -V
 where.exe python
 $ENV:PATH
-python -m pip -V
 python -m venv venv
 venv\Scripts\activate
 # 如果出错：“venv\Scripts\activate : 无法加载文件 Y:\ifmsd\venv\Scripts\Activate.ps1，因为在此系统上禁止运行脚本。”
 # 打开PowerShell 然后输入 get-executionpolicy ，在计算机上启动 Windows PowerShell 时，执行策略很可能是 Restricted（默认设置）
 # 以管理员身份打开PowerShell 输入 set-executionpolicy remotesigned 选择 Y 然后电脑上就可以执行自己编写的脚本文件
-pip install --upgrade pip
+python -m pip -V
+python -m pip install --upgrade pip
+python -m pip -V
 pip install httpx[http2]
 pip list
 pip freeze > requirements.txt
