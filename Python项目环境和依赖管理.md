@@ -119,10 +119,15 @@ install poetry plugin for pycharm/vscode
 
 pipx upgrade poetry
 
+# config poetry
 poetry config --list
 # 运行poetry shell命令或者poetry install命令，poetry会为项目创建一个虚拟环境（poetry shell命令会直接激活创建的虚拟环境）
 poetry config virtualenvs.path  # 命令查看虚拟环境的位置
 poetry config virtualenvs.path --unset
+poetry config virtualenvs.prefer-active-python true
+# 默认情况下，venv是在主目录中创建的，但是如果可以直接在项目下创建venv会很好
+poetry config virtualenvs.in-project true
+
 
 poetry init  # Initialising a pre-existing project, 在项目的根目录执行
 poetry new poetry-demo # create our new project
@@ -156,9 +161,6 @@ poetry version patch
 
 poetry build  # 完成项目的构建过程，会在dist目录下生成.tar.gz和.whl两种格式的包（都可以直接通过pip install安装）
 poetry publish [--build]  # 将上一步构建好的包发布到pypi, 过程中需要填写 pypi 的账户名和密码, 或者通过poetry config pypi-token.pypi <token>设置pypi token
-
-# 默认情况下，venv是在主目录中创建的，但是如果可以直接在项目下创建venv会很好
-poetry config virtualenvs.in-project true
 
 poetry install
 poetry install --no-dev
