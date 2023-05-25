@@ -6,7 +6,7 @@
 
 Notes:  
 - pipx: install and run Python Applications in Isolated Environments **务必使用system python安装**
-- poetry: manage virtual environments, dependency, packaging and publishing
+- poetry: manage virtual environments, dependency, packaging and publishing **推荐使用pipx安装**
 - pyenv: manage python versions
 - venv: manage virtual environments
 
@@ -79,8 +79,8 @@ venv2\Scripts\python -m pip install -r requirements.txt
 
 # 通用场景：pipx + poetry + pyenv
 pipx: execute binaries from Python packages in isolated environments **务必使用system python安装**  
+poetry: manage virtual environments and package dependencies **推荐使用pipx安装**    
 pyenv: manage python versions  
-poetry: manage virtual environments and package dependencies    
 
 Ref: [Python Best Practices for a New Project in 2021](https://mitelman.engineering/blog/automating-python-best-practices-for-a-new-project/)  
 
