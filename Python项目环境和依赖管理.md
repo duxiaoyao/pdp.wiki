@@ -1,6 +1,6 @@
 三种方式分别适应不同的场景：
-1. [极简场景：Python自带的 pip + venv](#极简场景python自带的-pip-venv)  适合不用开发维护代码库的非开发环境
-1. [通用场景：pyenv + pipx + poetry](#通用场景pyenv-pipx-poetry)  适合开发环境，管理和更新依赖，为其他场景输出 requirements.txt 
+1. [极简场景：Python自带的 pip + venv](#极简场景python自带的-pip--venv)  适合不用开发维护代码库的非开发环境
+1. [通用场景：pyenv + pipx + poetry](#通用场景pyenv--pipx--poetry)  适合开发环境，管理和更新依赖，为其他场景输出 requirements.txt 
 1. [容器场景：Docker + 容器的系统Python](#容器场景docker--容器的系统python)  适合部署环境
 1. [科学场景: conda](#科学场景-conda)
 
