@@ -1,14 +1,14 @@
 三种方式分别适应不同的场景：
 1. [极简场景：Python自带的 pip + venv](#极简场景python自带的-pip--venv)  适合不用开发维护代码库的非开发环境
-1. [通用场景：pipx + pyenv + poetry](#通用场景pipx--pyenv--poetry)  适合开发环境，管理和更新依赖，为其他场景输出 requirements.txt 
+1. [通用场景：pipx + poetry + pyenv](#通用场景pipx--poetry--pyenv)  适合开发环境，管理和更新依赖，为其他场景输出 requirements.txt 
 1. [容器场景：Docker + 容器的系统Python](#容器场景docker--容器的系统python)  适合部署环境
 1. [科学场景: conda](#科学场景-conda)
 
 Notes:  
 - pipx: install and run Python Applications in Isolated Environments **务必使用system python安装**
+- poetry: manage virtual environments, dependency, packaging and publishing
 - pyenv: manage python versions
 - venv: manage virtual environments
-- poetry: manage virtual environments, dependency, packaging and publishing
 
 
 # 极简场景：Python自带的 pip + venv
@@ -77,7 +77,7 @@ venv1\Scripts\python -m pip freeze > requirements.txt
 venv2\Scripts\python -m pip install -r requirements.txt
 ```
 
-# 通用场景：pipx + pyenv + poetry
+# 通用场景：pipx + poetry + pyenv
 pipx: execute binaries from Python packages in isolated environments **务必使用system python安装**  
 pyenv: manage python versions  
 poetry: manage virtual environments and package dependencies    
@@ -91,10 +91,15 @@ sudo apt update & sudo apt upgrade
 
 # install pipx
 
+sudo apt install python3.8-venv
+
 # 如果有问题，使用 /usr/bin/pip 或者 /usr/bin/python3 -m pip
+pip config set global.require-virtualenv true  
 pip config set global.index-url https://mirrors.aliyun.com/pypi/simple  
 pip config set install.trusted-host mirrors.aliyun.com  
-pip config set require-virtualenv true  
+
+pip config set global.require-virtualenv false  
+
 pip install --upgrade pip
 
 pip install --user pipx
@@ -102,25 +107,10 @@ pip install --user pipx
 .local/bin/pipx ensurepath  
 source .bashrc
 
-# install pyenv
-
-sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
-curl https://pyenv.run | bash
-# Put these lines into ~/.profile before the part that sources ~/.bashrc
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
-# Add pyenv into your shell by running the output of pyenv init - to enable autocompletion and all subcommands
-echo 'eval "$(pyenv init -)"' >> ~/.bashrc
-
-# pyenv install 3.7.3
-# fix the slow speed issue: download python to .pyenv/cache then install
-mkdir .pyenv/cache
-cd .pyenv/cache
-wget -c https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
-pyenv global 3.7.3
+pip config set global.require-virtualenv true  
 
 # poetry
+
 pipx install poetry
 # enable tab completion
 poetry completions bash >> ~/.bash_completion
@@ -173,6 +163,24 @@ poetry config virtualenvs.in-project true
 poetry install
 poetry install --no-dev
 poetry install -n
+
+# install pyenv
+
+sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+curl https://pyenv.run | bash
+# Put these lines into ~/.profile before the part that sources ~/.bashrc
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init --path)"
+# Add pyenv into your shell by running the output of pyenv init - to enable autocompletion and all subcommands
+echo 'eval "$(pyenv init -)"' >> ~/.bashrc
+
+# pyenv install 3.7.3
+# fix the slow speed issue: download python to .pyenv/cache then install
+mkdir .pyenv/cache
+cd .pyenv/cache
+wget -c https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
+pyenv global 3.7.3
 ```
 
 **pyenv usage**
