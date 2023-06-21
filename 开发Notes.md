@@ -2,6 +2,61 @@
 Don't use exact == equality on floats! Use `math.isclose` or `numpy.testing.assert_almost_equal` or `abs(x - y) < 10 ** -epsilon`  
 some functions: `math.sqrt` `np.sqrt` `math.pow` `np.pow` `math.floor` `math.ceil` `np.floor` `np.ceil` `np.dot` `np.cross` `np.sum` `np.prod` `np.cumsum` `np.cumprod` `np.linalg.norm` `np.linalg.det` `np.linspace`  
 
+## matplotlib 相关
+### 使用 non-interactive backend
+在批处理后台生成图片等不需要显示图片的场景中，推荐使用 non-interactive backend 以免出现键盘和鼠标frozen的异常情况  
+Agg is a non-interactive backend that can only write to files  
+```
+import matplotlib as mpl
+
+# decorator
+@mpl.rc_context({'backend': 'Agg'})  
+
+# context manager
+with mpl.rc_context({'backend': 'Agg'}):
+    plt.plot(data)
+
+# set rc property
+mpl.rcParams['backend] = 'Agg'
+
+# change the property in .venv/lib/python3.10/site-packages/matplotlib/mpl-data/matplotlibrc
+
+# Setting the [MPLBACKEND](https://matplotlib.org/stable/users/faq/environment_variables_faq.html#envvar-MPLBACKEND) environment variable
+
+# API
+mpl.use('Agg')  # mpl.get_backend
+
+plt.switch_backend('Agg')
+```
+
+### 提升图片清晰度
+```
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+
+# decorator
+@mpl.rc_context({'figure.dpi': 300})  
+
+# context manager
+with mpl.rc_context({'savefig.dpi': 300}):
+    plt.plot(data)
+
+# set rc property
+mpl.rcParams['savefig.dpi'] = mpl.rcParams['figure.dpi'] * 3
+
+# change the property in .venv/lib/python3.10/site-packages/matplotlib/mpl-data/matplotlibrc
+
+# API
+plt.figure(dpi=300)
+
+fig = plt.figure()
+fig.dpi = 100
+
+fig.savefig('Plot1.jpg', dpi=300)
+
+plt.savefig('Plot1.jpg', dpi=300)
+```
+
 ## IPython & Jupyter  
    ```
    %load_ext autoreload
