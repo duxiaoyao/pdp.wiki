@@ -309,7 +309,7 @@ poetry new jl
 cd jl
 #!!! use aliyun pypi
 poetry add pandas numexpr bottleneck pyarrow openpyxl numba cython scipy scikit-learn tabulate[widechars] matplotlib mplfinance seaborn plotly kaleido jupyterlab xeus-python ipympl statsmodels
-poetry add typer[all] rich[jupyter] pydantic line_profiler pandas-profiling 
+poetry add typer[all] rich[jupyter] pydantic pandas-profiling 
 poetry add ta-lib gm quantstats 
 ```
 
@@ -351,7 +351,7 @@ conda update --all
 ```
 conda install numpy scipy pandas numexpr bottleneck numba cython openpyxl scikit-learn statsmodels tabulate[widechars] matplotlib mplfinance seaborn plotly dash kaleido ipython xeus-python jupyterlab ipympl  
 conda install ray # or conda install dask distributed fastparquet 
-conda install typer[all] rich[jupyter] pydantic line_profiler pandas-profiling cufflinks
+conda install typer[all] rich[jupyter] pydantic pandas-profiling cufflinks
 ```
 6. prepare quant
 ```
