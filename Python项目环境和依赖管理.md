@@ -309,7 +309,7 @@ poetry new jl
 cd jl
 #!!! use aliyun pypi
 poetry add pandas numexpr bottleneck pyarrow openpyxl numba cython scipy scikit-learn tabulate[widechars] matplotlib mplfinance seaborn plotly kaleido jupyterlab xeus-python ipympl statsmodels
-poetry add typer[all] rich[jupyter] pydantic pandas-profiling 
+poetry add typer[all] rich[jupyter] pydantic 
 poetry add ta-lib gm quantstats 
 ```
 
@@ -321,7 +321,6 @@ Machine learning: Scikit-learn, PyTorch, PyCaret, jieba, NLTK, spaCy
 Optimization: Numba, Cython / Pybind11 / Boost.Python, CuPy, NVIDIA CUDA / AMD ROC / Intel® Distribution for Python  
 Multiprocessing and parallization: Ray / Dask, modin  
 Data store: feather V2+, parquet, CSV, Excel, pickle  
-Optional Packages/Tools: pandas-profiling, cufflinks(interactive pandas plots)    
 
 ## Install miniconda
 1. download [Miniconda with Python 3.7](https://docs.conda.io/en/latest/miniconda.html)    
@@ -351,7 +350,7 @@ conda update --all
 ```
 conda install numpy scipy pandas numexpr bottleneck numba cython openpyxl scikit-learn statsmodels tabulate[widechars] matplotlib mplfinance seaborn plotly dash kaleido ipython xeus-python jupyterlab ipympl  
 conda install ray # or conda install dask distributed fastparquet 
-conda install typer[all] rich[jupyter] pydantic pandas-profiling cufflinks
+conda install typer[all] rich[jupyter] pydantic
 ```
 6. prepare quant
 ```
