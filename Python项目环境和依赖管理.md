@@ -138,7 +138,7 @@ poetry env list --full-path
 poetry env remove project-edtXRBsn-py3.7
 
 # poetry没有使用pip的镜像源配置，需要在 pyproject.toml 文件中添加
-poetry source add -d aliyun https://mirrors.aliyun.com/pypi/simple
+poetry source add --priority=default aliyun https://mirrors.aliyun.com/pypi/simple
 
 poetry add fastapi uvicorn[standard]
 poetry add -D pytest
