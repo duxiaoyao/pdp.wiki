@@ -82,6 +82,8 @@ pipx: execute binaries from Python packages in isolated environments **务必使
 poetry: manage virtual environments and package dependencies **推荐使用pipx安装**    
 pyenv: manage python versions  
 
+**Notes**: poetry 安装在 系统Python + pipx 下，其他的诸如mypy, black等utility也推荐安装在 系统Python + pipx 。  
+
 Ref: [Python Best Practices for a New Project in 2021](https://mitelman.engineering/blog/automating-python-best-practices-for-a-new-project/)  
 
 **Install pipx & pyenv & poetry**
@@ -91,7 +93,7 @@ sudo apt update & sudo apt upgrade
 
 # install pipx
 
-sudo apt install python3.8-venv
+sudo apt install python3.8-venv  # python系统自带
 
 # 如果有问题，使用 /usr/bin/pip 或者 /usr/bin/python3 -m pip
 pip config set global.require-virtualenv true  
@@ -203,7 +205,7 @@ pyenv uninstall 3.7.2
 ```
 pipx --version
 # upgrade pipx
-/usr/bin/pip install --user pipx --upgrade
+/usr/bin/pip install --user --upgrade pipx
 pipx -h
 pipx list
 pipx install awscli
@@ -212,76 +214,8 @@ pipx install cookiecutter
 pipx uninstall cookiecutter
 pipx upgrade-all
 
-# 不需要改，使用系统python
-# upgrade python version for pipx and managed packages (for example from 3.7.2 to 3.7.3)
-# change python version to run the script
-vi ~/.local/bin/pipx
-# reinstall all packages using a different version of Python
+# 在系统Python升级后需要reinstall所有的pipx apps
 pipx reinstall-all
-```
-
-
-## Upgrade python  
-```
-cd
-
-pyenv --version
-pyenv update
-pyenv --version
-pyenv versions
-pyenv install 3.7.4
-pyenv global 3.7.4
-
-pip install --upgrade pip
-
-pipx --version
-# upgrade python version for pipx and managed packages (for example from 3.7.2 to 3.7.3)
-# change python version to run the script
-vi ~/.local/bin/pipx
-# upgrade pipx
-pip install --user pipx --upgrade
-# reinstall all packages using a different version of Python
-pipx reinstall-all
-pipx --version
-
-poetry -V
-pipx upgrade poetry
-```
-
-## project setup  
-**dev env.**  
-```
-# initial setup
-cd ~/projects
-mkdir emrobot
-cd emrobot
-git init
-#add .gitignore
-pipenv install [packages]
-git add .
-git commit -m '<msg>'
-# create project emrobot on github
-git remote add origin git@github.com:duxiaoyao/emrobot.git
-git push -u origin master
-# local development
-pipenv install
-pipenv update
-pipenv lock
-git status
-# commit and push if having changes
-```
-
-**production**  
-```
-# initial setup
-cd ~
-mkdir projects
-cd projects
-git clone git@github.com:duxiaoyao/emrobot.git
-# Deploy updates
-cd ~/projects/emrobot
-git pull
-pipenv install --deploy
 ```
 
 
