@@ -1,3 +1,16 @@
+Numpy advanced
+```
+pre-allocated storage!!!  
+ndim - array rank, shape, dtype, strides, tree view instead of grids & cubes for understanding N-dimentional array 
+slicing - view vs fancy indexing - copy
+
+a = np.arange(24).reshape(3, 8)
+b = a.reshape(4, 6)
+c = a.T
+a.flags
+a.__array_interface__
+```
+
 Misc  
 ```
 #TODO 如何计算最大回撤？
