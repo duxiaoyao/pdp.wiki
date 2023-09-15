@@ -9,6 +9,11 @@ b = a.reshape(4, 6)
 c = a.T
 a.flags
 a.__array_interface__
+
+# stride: taking steps in your data with a window of a fixed size, i.e. window and step
+# given an array Arr, a window W and a step S, New_arr_shape = ((Arr.size - W) // S + 1, W), Stride_steps = (S * Arr.strides[-1], Arr.strides[-1])
+numpy.lib.stride_tricks.as_strided(Arr, New_arr_shape, Stride_steps)
+# check: https://medium.com/analytics-vidhya/a-thorough-understanding-of-numpy-strides-and-its-application-in-data-processing-e40eab1c82fe
 ```
 
 Misc  
