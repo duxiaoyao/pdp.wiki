@@ -18,7 +18,9 @@ numpy.lib.stride_tricks.as_strided(Arr, New_arr_shape, Stride_steps)
 
 Misc  
 ```
-#TODO 如何计算最大回撤？
+# 计算最大回撤
+(df['close'].cummax() - df['close']).max()
+(1 - df['close'] / df['close'].cummax()).max()
 
 
 df[(df.A.ne(0)&df.B.ne(0))&((df.A+df.B)/2).gt(15)].first_valid_index()
