@@ -1,3 +1,5 @@
+**As of 2023-09-19, the best is [Scalene](https://github.com/plasma-umass/scalene).**  
+
 ## Tracing
 trace & faulthandler (standard modules)  
 Distributed tracing: OpenTracing, **Jaeger**  
