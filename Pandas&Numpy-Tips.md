@@ -1,7 +1,7 @@
 Numpy advanced
 ```
 pre-allocated storage!!!  
-ndim - array rank, shape, dtype, strides, tree view instead of grids & cubes for understanding N-dimensional array 
+ndim - array rank, shape, size, dtype, itemsize, strides, data, flat, tree view instead of grids & cubes for understanding N-dimensional array 
 slicing - view vs fancy indexing - copy
 
 a = np.arange(24).reshape(3, 8)
