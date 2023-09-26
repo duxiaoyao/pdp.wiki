@@ -9,6 +9,7 @@ b = a.reshape(4, 6)
 c = a.T
 a.flags
 a.__array_interface__
+np.info(a)
 
 # stride: taking steps in your data with a window of a fixed size, i.e. window and step
 # given an array Arr, a window W and a step S, New_arr_shape = ((Arr.size - W) // S + 1, W), Stride_steps = (S * Arr.strides[-1], Arr.strides[-1])
