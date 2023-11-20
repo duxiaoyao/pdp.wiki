@@ -6,3 +6,6 @@
 * Finantial Portfolio Optimization: [PyPortfolioOpt](https://github.com/robertmartin8/PyPortfolioOpt)   
 * Linear Programming: [PuLP](https://github.com/coin-or/pulp) + GLPK Solvers(for performance), [Pyomo](https://github.com/Pyomo/pyomo) + GLPK Solvers(for performance), Excel Solver  
 * Convex Optimization: [CVXPY](https://github.com/cvxpy/cvxpy), [Pyomo](https://github.com/Pyomo/pyomo), Excel Solver   
+
+**Portfolio Optimization**  
+* [Portfolio Optimization using Python and CVXPY – How to select your MPF portfolio wisely?](https://medium.com/the-modern-scientist/how-to-select-your-mpf-portfolio-wisely-portfolio-optimization-53c9b86621b2)  
