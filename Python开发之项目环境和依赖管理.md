@@ -64,27 +64,46 @@ venv2\bin\python -m pip install -r requirements.txt
 ```
 
 **Windows PowerShell**
+安装Python: 选择 Customize Installation，确保勾选上“给所有用户” 和 “加到PATH”  
+打开Windows PowerShell    
 ```
-python -V
-where.exe python
-$ENV:PATH
+cd Y:\combo-res  # 切换到项目目录
+
+# 下面4个是辅助用的
+python -V  # 查看当前Python版本
+where.exe python  # 查看当前Python的路径
+$ENV:PATH  # 查看PATH环境变量
+py --list  # Windows的Python启动器, 查看安装的各版本Python
+
+# 如果python -V的版本正确，直接创建虚拟环境
 python -m venv venv
-venv\Scripts\activate
+# 否则，指定版本创建虚拟环境
+py -V:3.12 -m venv venv  # 使用Python 3.12 创建项目虚拟环境
+
+# 激活项目虚拟环境，激活后的所有命令都是在这个虚拟环境下运行的
+venv\Scripts\activate  
 # 如果出错：“venv\Scripts\activate : 无法加载文件 Y:\ifmsd\venv\Scripts\Activate.ps1，因为在此系统上禁止运行脚本。”
 # 打开PowerShell 然后输入 get-executionpolicy ，在计算机上启动 Windows PowerShell 时，执行策略很可能是 Restricted（默认设置）
 # 以管理员身份打开PowerShell 输入 set-executionpolicy remotesigned 选择 Y 然后电脑上就可以执行自己编写的脚本文件
+
+# 管理依赖
 python -m pip -V
-python -m pip install --upgrade pip
-python -m pip -V
+python -m pip install --upgrade pip  # 升级pip
 pip install httpx[http2]
 pip list
 pip freeze > requirements.txt
-deactivate
-rm -rf venv
+
+# 运行python命令
+python -m combo_res yearly-pg --overwrite
+
+deactivate  # 退出虚拟环境
+
+rm -rf venv  # 删除虚拟环境
 
 venv1\Scripts\python -m pip freeze > requirements.txt
 venv2\Scripts\python -m pip install -r requirements.txt
 ```
+在Pycharm中一般会自动识别该项目的虚拟环境的，如果没有手动添加：Settings | Project: combo-res | Python Interpreter | Virtualenv Environment, 选择 Existing 和 Location  
 
 # 通用场景：pipx + poetry + pyenv
 pipx: execute binaries from Python packages in isolated environments **务必使用system python安装**  
