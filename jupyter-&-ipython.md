@@ -22,6 +22,9 @@ For example, instruct Pycharm to automatically reload modules upon changing by a
 %autoreload 2
 ```
 
+## git
+install jupyterlab-git
+
 ## ipython
 shell + kernel   
 autocompletion: Tab  
