@@ -1,4 +1,4 @@
-**[Update@231008]** [Rye](https://github.com/mitsuhiko/rye) as a one-stop-shop for all Python needs (alternative to pyenv & pip & pipx & virtualenv & poetry & pdm & hatch & conda etc.) including:
+**[Update@231008]** [Rye](https://github.com/astral-sh/rye) as a one-stop-shop for all Python needs (alternative to pyenv & pip & pipx & virtualenv & poetry & pdm & hatch & conda etc.) including:
 - Python version management
 - Environment management
 - Dependency management
